@@ -62,21 +62,13 @@ namespace MaterialSkinTemplate
 
         public MainForm()
         {
-            if (util.IsExpireDateCheck())
+            // 만료일·MAC·BAM 앱·그룹은 JLic.Core 가 jlab.lic 에서 검증한다.
+            if (!util.GetLicenseVerifiedUser(null, out lic))
             {
-                util.PopUp_Error("Expired! Please contact comi.jang@samsung.com");                
-                return;
-            }
-
-            if (!util.GetLicenseVerifiedUser(util.GetLocalMacAddress(), out lic))
-            {
-                util.PopUp_Error("Not Valid License! Please contact comi.jang@samsung.com");
-                return;
-            }
-
-            if (!lic.AuthorizedGroup.Equals("Admin") && !lic.AuthorizedGroup.Equals("SCS") && !lic.AuthorizedGroup.Equals("SDS"))
-            {
-                util.PopUp_Error("Not Valid License! Please contact comi.jang@samsung.com");
+                string detail = string.IsNullOrEmpty(util.LastLicenseError)
+                    ? "Not Valid License! Please contact comi.jang@samsung.com"
+                    : util.LastLicenseError;
+                util.PopUp_Error(detail);
                 return;
             }
 
@@ -116,9 +108,6 @@ namespace MaterialSkinTemplate
             // Metro grid font
             dgvResult.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Regular);
             dgvResult.DefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Regular);
-
-            string mac = util.GetLocalMacAddress();
-            string Encrypted = util.MD5HashEncrypt(mac);
 
             lbBuild.Text = $"Build Version {DateTime.Now.ToShortDateString()} jLabs Samsung SDS 2025";
 

@@ -37,6 +37,10 @@
     <ApplicationIcon>1000014569-removebg-preview.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="JLic.Core">
+      <HintPath>lib\JLic.Core\JLic.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -63,6 +67,7 @@
     <!-- Services -->
     <Compile Include="Services\ChartService.cs" />
     <Compile Include="Services\FrmLinkService.cs" />
+    <Compile Include="Services\License\JBamLicense.cs" />
     <Compile Include="Services\ResultRepository.cs" />
     <Compile Include="Services\VerificationService.cs" />
     <!-- UI -->
@@ -111,6 +116,10 @@
   <ItemGroup>
     <Content Include="1000014569-removebg-preview.ico" />
     <Content Include="JLogo.ico" />
+    <Content Include="Lic\jlab.lic">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="lib\JLic.Core\README.md" />
     <None Include="Resources\1000014569-removebg-preview%281%29.png" />
     <None Include="Resources\1000014569-removebg-preview.ico" />
   </ItemGroup>

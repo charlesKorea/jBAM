@@ -64,35 +64,40 @@ namespace MaterialSkinTemplate
 
         private const string hash = "J-Labs2024SamsungSDS";
 
+        /// <summary>앱 옆 Lic\jlab.lic 기본 경로. JLic 가 상대 경로도 탐색한다.</summary>
+        public string licFilePath = Path.Combine(Application.StartupPath, "Lic", "jlab.lic");
+
+        public string LastLicenseError { get; private set; }
+
+        /// <summary>
+        /// JLic.Core 가 jlab.lic 를 검증한다. MAC 인자는 쓰지 않는다(로컬 MAC 은 JLic 가 수집).
+        /// 서명, MAC HMAC, 파일 안 만료일, BAM 앱 권한, Admin/SDS/SCS 그룹을 통과해야 한다.
+        /// </summary>
         public bool GetLicenseVerifiedUser(string MACAddress, out JLicenceUser user)
         {
             user = new JLicenceUser();
-
-            string path = Application.StartupPath + "\\Lic\\jlab.lic";
-
-            //dat파일에 읽어들일 데이터
-            if (File.Exists(path))
+            JLic.LicenseResult result = JBAM.Services.License.JBamLicense.VerifyAt(licFilePath);
+            if (result == null || !result.Success)
             {
-                foreach (var encrypted in File.ReadAllLines(path))
-                {
-                    var splited = MD5HashDecypt(encrypted).Split('_');
+                // 명시 경로에 없으면 JLic 기본 탐색(앱 옆 Lic\jlab.lic 등)으로 한 번 더 시도
+                if (result != null && result.ErrorCode == JLic.LicenseErrorCode.FileMissing)
+                    result = JBAM.Services.License.JBamLicense.VerifyDefault();
+            }
 
-                    //MAC Check
-                    if (splited[0].Equals(MACAddress))
-                    {
-                        user = new JLicenceUser(splited[0].Trim(), splited[1].Trim(), splited[2].Trim(), splited[3].Trim());
-
-                        return true;
-                    }
-                }
-
+            if (result == null || !result.Success)
+            {
+                LastLicenseError = result == null ? "라이선스 결과가 없습니다." : result.Error;
+                if (log != null)
+                    log.WriteLog("[License] " + (result == null ? "null" : result.ErrorCode.ToString()) + " " + LastLicenseError + " path=" + licFilePath);
                 return false;
             }
-            else
-            {
-                PopUp_Error("No License File!");
-                return false;
-            }
+
+            string apps = result.Apps == null || result.Apps.Length == 0 ? "" : string.Join("|", result.Apps);
+            user = new JLicenceUser("", result.UserName, result.Group, apps);
+            LastLicenseError = "";
+            if (log != null)
+                log.WriteLog("[License] ok user=" + user.UserName + " group=" + user.AuthorizedGroup + " apps=" + apps);
+            return true;
         }
 
         public string MD5HashDecypt(string val)
