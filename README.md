@@ -3,3 +3,29 @@
 WinForms (.NET Framework 4.7.2) JBAM 프로젝트.
 
 이 저장소는 `charlesKorea/jcs-codes-260718`의 `jBAM/01. Current Source Code`에서 분리·복사한 독립 소스입니다.
+
+## 아키텍처
+
+```
+UI/                 화면·컨트롤 (MainForm, FastMetroGrid, MetroRadialGauge)
+Services/           도메인 로직 (검증, 차트, FRM 연결, 결과 저장)
+Models/             DTO / 엔티티
+Core/               상수·공통 정의 (Define)
+Infrastructure/     SQLite, 로그, Util(엑셀/헬퍼)
+```
+
+## UI 스택
+
+- **MetroFramework** (`MetroModernUI`): 버튼·그리드·방사형 게이지 대체
+- MaterialSkin / Krypton: 기존 스킨 유지
+- Bunifu 의존성 제거 완료
+
+## 라이선스 (JLic)
+
+jsearchmk 와 동일하게 `JLic.Core` 로 `Lic\jlab.lic` 를 검증한다.
+
+- 앱 코드: `BAM`
+- 허용 그룹: Admin, SDS, SCS
+- 만료일·MAC 은 파일/서명 기준으로 JLic 가 확인 (하드코딩 만료일·TripleDES 줄 단위 검증 제거)
+- 배포 필수: `JBAM.exe` + `JLic.Core.dll` + `Lic\jlab.lic`
+- 배포 금지: `JLicManager.exe`, `Keys\issuer.keys`

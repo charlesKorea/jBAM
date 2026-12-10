@@ -37,17 +37,9 @@
     <ApplicationIcon>1000014569-removebg-preview.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Bunifu.UI.WinForms.BunifuCircleProgress">
-      <HintPath>..\..\..\4. 개발 서포트\BunifuCrack-main\Bunifu.UI.WinForms.BunifuCircleProgress.dll</HintPath>
-    </Reference>
-    <Reference Include="Bunifu.UI.WinForms.BunifuDataGridView">
-      <HintPath>..\..\..\4. 개발 서포트\BunifuCrack-main\Bunifu.UI.WinForms.BunifuDataGridView.dll</HintPath>
-    </Reference>
-    <Reference Include="Bunifu.UI.WinForms.BunifuGauge">
-      <HintPath>..\..\..\4. 개발 서포트\BunifuCrack-main\Bunifu.UI.WinForms.BunifuGauge.dll</HintPath>
-    </Reference>
-    <Reference Include="Bunifu.UI.WinForms.BunifuProgressBar">
-      <HintPath>..\..\..\4. 개발 서포트\BunifuCrack-main\Bunifu.UI.WinForms.BunifuProgressBar.dll</HintPath>
+    <Reference Include="JLic.Core">
+      <HintPath>lib\JLic.Core\JLic.Core.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="System" />
@@ -64,19 +56,36 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Common\Define.cs" />
-    <Compile Include="Common\Log.cs" />
-    <Compile Include="Common\SQLite.cs" />
-    <Compile Include="Common\Util.cs" />
-    <Compile Include="MainForm.cs">
+    <!-- Core -->
+    <Compile Include="Core\Define.cs" />
+    <!-- Infrastructure -->
+    <Compile Include="Infrastructure\Log.cs" />
+    <Compile Include="Infrastructure\SQLite.cs" />
+    <Compile Include="Infrastructure\Util.cs" />
+    <!-- Models -->
+    <Compile Include="Models\FrmBimGroupData.cs" />
+    <!-- Services -->
+    <Compile Include="Services\ChartService.cs" />
+    <Compile Include="Services\FrmLinkService.cs" />
+    <Compile Include="Services\License\JBamLicense.cs" />
+    <Compile Include="Services\ResultRepository.cs" />
+    <Compile Include="Services\VerificationService.cs" />
+    <!-- UI -->
+    <Compile Include="UI\Controls\FastMetroGrid.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\Controls\MetroRadialGauge.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UI\Forms\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="MainForm.Designer.cs">
+    <Compile Include="UI\Forms\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="MainForm.resx">
+    <EmbeddedResource Include="UI\Forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\licenses.licx" />
@@ -107,6 +116,10 @@
   <ItemGroup>
     <Content Include="1000014569-removebg-preview.ico" />
     <Content Include="JLogo.ico" />
+    <Content Include="Lic\jlab.lic">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="lib\JLic.Core\README.md" />
     <None Include="Resources\1000014569-removebg-preview%281%29.png" />
     <None Include="Resources\1000014569-removebg-preview.ico" />
   </ItemGroup>

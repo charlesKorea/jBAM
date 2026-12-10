@@ -1,4 +1,4 @@
-﻿using Bunifu.UI.WinForms;
+﻿using JBAM.UI.Controls;
 
 namespace MaterialSkinTemplate
 {
@@ -48,7 +48,7 @@ namespace MaterialSkinTemplate
             this.TabControl = new MaterialSkin.Controls.MaterialTabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.materialCard8 = new MaterialSkin.Controls.MaterialCard();
-            this.dgvResult = new MaterialSkinTemplate.FastBunifuDGV();
+            this.dgvResult = new JBAM.UI.Controls.FastMetroGrid();
             this.btnDownResult = new MetroFramework.Controls.MetroButton();
             this.materialCard7 = new MaterialSkin.Controls.MaterialCard();
             this.radioExcelGo = new MaterialSkin.Controls.MaterialRadioButton();
@@ -71,7 +71,7 @@ namespace MaterialSkinTemplate
             this.btnCMP = new MaterialSkin.Controls.MaterialButton();
             this.btnOneStopVerify = new MaterialSkin.Controls.MaterialButton();
             this.materialCard9 = new MaterialSkin.Controls.MaterialCard();
-            this.dgvNGList = new MaterialSkinTemplate.FastBunifuDGV();
+            this.dgvNGList = new JBAM.UI.Controls.FastMetroGrid();
             this.btnDownNG = new MetroFramework.Controls.MetroButton();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.label5 = new System.Windows.Forms.Label();
@@ -81,15 +81,15 @@ namespace MaterialSkinTemplate
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.lbActualChanged = new System.Windows.Forms.Label();
-            this.rgConvertedFiles = new Bunifu.UI.WinForms.BunifuRadialGauge();
-            this.rgActualApplied = new Bunifu.UI.WinForms.BunifuRadialGauge();
-            this.rgActualChanged = new Bunifu.UI.WinForms.BunifuRadialGauge();
+            this.rgConvertedFiles = new JBAM.UI.Controls.MetroRadialGauge();
+            this.rgActualApplied = new JBAM.UI.Controls.MetroRadialGauge();
+            this.rgActualChanged = new JBAM.UI.Controls.MetroRadialGauge();
             this.ddPjt = new Krypton.Toolkit.KryptonComboBox();
-            this.rgConvertedCost = new Bunifu.UI.WinForms.BunifuRadialGauge();
-            this.rgConvertedCount = new Bunifu.UI.WinForms.BunifuRadialGauge();
+            this.rgConvertedCost = new JBAM.UI.Controls.MetroRadialGauge();
+            this.rgConvertedCount = new JBAM.UI.Controls.MetroRadialGauge();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.panel5 = new System.Windows.Forms.Panel();
-            this.dgvQueryResult = new MaterialSkinTemplate.FastBunifuDGV();
+            this.dgvQueryResult = new JBAM.UI.Controls.FastMetroGrid();
             this.panel4 = new System.Windows.Forms.Panel();
             this.dtDate = new Krypton.Toolkit.KryptonDateTimePicker();
             this.btnClear = new System.Windows.Forms.PictureBox();
@@ -124,7 +124,7 @@ namespace MaterialSkinTemplate
             this.btnForCloseFileCraftCAD = new MaterialSkin.Controls.MaterialButton();
             this.btnForOpenFileCraftCAD = new MaterialSkin.Controls.MaterialButton();
             this.tabPage5 = new System.Windows.Forms.TabPage();
-            this.dgvFileQuery = new MaterialSkinTemplate.FastBunifuDGV();
+            this.dgvFileQuery = new JBAM.UI.Controls.FastMetroGrid();
             this.materialCard5 = new MaterialSkin.Controls.MaterialCard();
             this.lbFileQueryGuide = new System.Windows.Forms.Label();
             this.btnDownFileQuery = new MetroFramework.Controls.MetroButton();
@@ -257,7 +257,6 @@ namespace MaterialSkinTemplate
             // 
             // dgvResult
             // 
-            this.dgvResult.AllowCustomTheming = false;
             this.dgvResult.AllowUserToAddRows = false;
             this.dgvResult.AllowUserToDeleteRows = false;
             this.dgvResult.AllowUserToResizeColumns = false;
@@ -279,24 +278,6 @@ namespace MaterialSkinTemplate
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvResult.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvResult.ColumnHeadersHeight = 40;
-            this.dgvResult.CurrentTheme.AlternatingRowsStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(242)))), ((int)(((byte)(203)))));
-            this.dgvResult.CurrentTheme.AlternatingRowsStyle.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.dgvResult.CurrentTheme.AlternatingRowsStyle.ForeColor = System.Drawing.Color.Black;
-            this.dgvResult.CurrentTheme.AlternatingRowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(132)))), ((int)(((byte)(225)))), ((int)(((byte)(132)))));
-            this.dgvResult.CurrentTheme.AlternatingRowsStyle.SelectionForeColor = System.Drawing.Color.Black;
-            this.dgvResult.CurrentTheme.BackColor = System.Drawing.Color.LimeGreen;
-            this.dgvResult.CurrentTheme.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(193)))), ((int)(((byte)(240)))), ((int)(((byte)(193)))));
-            this.dgvResult.CurrentTheme.HeaderStyle.BackColor = System.Drawing.Color.LimeGreen;
-            this.dgvResult.CurrentTheme.HeaderStyle.Font = new System.Drawing.Font("Segoe UI Semibold", 11.75F, System.Drawing.FontStyle.Bold);
-            this.dgvResult.CurrentTheme.HeaderStyle.ForeColor = System.Drawing.Color.White;
-            this.dgvResult.CurrentTheme.HeaderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(164)))), ((int)(((byte)(40)))));
-            this.dgvResult.CurrentTheme.HeaderStyle.SelectionForeColor = System.Drawing.Color.White;
-            this.dgvResult.CurrentTheme.Name = null;
-            this.dgvResult.CurrentTheme.RowsStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(245)))), ((int)(((byte)(214)))));
-            this.dgvResult.CurrentTheme.RowsStyle.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.dgvResult.CurrentTheme.RowsStyle.ForeColor = System.Drawing.Color.Black;
-            this.dgvResult.CurrentTheme.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(132)))), ((int)(((byte)(225)))), ((int)(((byte)(132)))));
-            this.dgvResult.CurrentTheme.RowsStyle.SelectionForeColor = System.Drawing.Color.Black;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(245)))), ((int)(((byte)(214)))));
             dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
@@ -307,12 +288,11 @@ namespace MaterialSkinTemplate
             this.dgvResult.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgvResult.EnableHeadersVisualStyles = false;
             this.dgvResult.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(193)))), ((int)(((byte)(240)))), ((int)(((byte)(193)))));
-            this.dgvResult.HeaderBackColor = System.Drawing.Color.LimeGreen;
-            this.dgvResult.HeaderBgColor = System.Drawing.Color.Empty;
-            this.dgvResult.HeaderForeColor = System.Drawing.Color.White;
             this.dgvResult.Location = new System.Drawing.Point(18, 52);
             this.dgvResult.Margin = new System.Windows.Forms.Padding(4);
             this.dgvResult.Name = "dgvResult";
+            this.dgvResult.Style = MetroFramework.MetroColorStyle.Green;
+            this.dgvResult.Theme = MetroFramework.MetroThemeStyle.Light;
             this.dgvResult.ReadOnly = true;
             this.dgvResult.RowHeadersVisible = false;
             this.dgvResult.RowHeadersWidth = 62;
@@ -320,7 +300,6 @@ namespace MaterialSkinTemplate
             this.dgvResult.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvResult.Size = new System.Drawing.Size(1324, 191);
             this.dgvResult.TabIndex = 3;
-            this.dgvResult.Theme = Bunifu.UI.WinForms.BunifuDataGridView.PresetThemes.LimeGreen;
             // 
             // btnDownResult
             // 
@@ -681,7 +660,6 @@ namespace MaterialSkinTemplate
             // 
             // dgvNGList
             // 
-            this.dgvNGList.AllowCustomTheming = false;
             this.dgvNGList.AllowUserToAddRows = false;
             this.dgvNGList.AllowUserToDeleteRows = false;
             this.dgvNGList.AllowUserToResizeColumns = false;
@@ -703,24 +681,6 @@ namespace MaterialSkinTemplate
             dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvNGList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvNGList.ColumnHeadersHeight = 40;
-            this.dgvNGList.CurrentTheme.AlternatingRowsStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(196)))), ((int)(((byte)(224)))));
-            this.dgvNGList.CurrentTheme.AlternatingRowsStyle.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.dgvNGList.CurrentTheme.AlternatingRowsStyle.ForeColor = System.Drawing.Color.Black;
-            this.dgvNGList.CurrentTheme.AlternatingRowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(221)))), ((int)(((byte)(114)))), ((int)(((byte)(181)))));
-            this.dgvNGList.CurrentTheme.AlternatingRowsStyle.SelectionForeColor = System.Drawing.Color.White;
-            this.dgvNGList.CurrentTheme.BackColor = System.Drawing.Color.MediumVioletRed;
-            this.dgvNGList.CurrentTheme.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(184)))), ((int)(((byte)(218)))));
-            this.dgvNGList.CurrentTheme.HeaderStyle.BackColor = System.Drawing.Color.MediumVioletRed;
-            this.dgvNGList.CurrentTheme.HeaderStyle.Font = new System.Drawing.Font("Segoe UI Semibold", 11.75F, System.Drawing.FontStyle.Bold);
-            this.dgvNGList.CurrentTheme.HeaderStyle.ForeColor = System.Drawing.Color.White;
-            this.dgvNGList.CurrentTheme.HeaderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(159)))), ((int)(((byte)(16)))), ((int)(((byte)(106)))));
-            this.dgvNGList.CurrentTheme.HeaderStyle.SelectionForeColor = System.Drawing.Color.White;
-            this.dgvNGList.CurrentTheme.Name = null;
-            this.dgvNGList.CurrentTheme.RowsStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(208)))), ((int)(((byte)(230)))));
-            this.dgvNGList.CurrentTheme.RowsStyle.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.dgvNGList.CurrentTheme.RowsStyle.ForeColor = System.Drawing.Color.Black;
-            this.dgvNGList.CurrentTheme.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(221)))), ((int)(((byte)(114)))), ((int)(((byte)(181)))));
-            this.dgvNGList.CurrentTheme.RowsStyle.SelectionForeColor = System.Drawing.Color.White;
             dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(208)))), ((int)(((byte)(230)))));
             dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
@@ -731,12 +691,11 @@ namespace MaterialSkinTemplate
             this.dgvNGList.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvNGList.EnableHeadersVisualStyles = false;
             this.dgvNGList.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(238)))), ((int)(((byte)(184)))), ((int)(((byte)(218)))));
-            this.dgvNGList.HeaderBackColor = System.Drawing.Color.MediumVioletRed;
-            this.dgvNGList.HeaderBgColor = System.Drawing.Color.Empty;
-            this.dgvNGList.HeaderForeColor = System.Drawing.Color.White;
             this.dgvNGList.Location = new System.Drawing.Point(15, 54);
             this.dgvNGList.Margin = new System.Windows.Forms.Padding(4);
             this.dgvNGList.Name = "dgvNGList";
+            this.dgvNGList.Style = MetroFramework.MetroColorStyle.Magenta;
+            this.dgvNGList.Theme = MetroFramework.MetroThemeStyle.Light;
             this.dgvNGList.ReadOnly = true;
             this.dgvNGList.RowHeadersVisible = false;
             this.dgvNGList.RowHeadersWidth = 62;
@@ -744,7 +703,6 @@ namespace MaterialSkinTemplate
             this.dgvNGList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvNGList.Size = new System.Drawing.Size(1324, 213);
             this.dgvNGList.TabIndex = 3;
-            this.dgvNGList.Theme = Bunifu.UI.WinForms.BunifuDataGridView.PresetThemes.MediumVioletRed;
             // 
             // btnDownNG
             // 
@@ -864,11 +822,8 @@ namespace MaterialSkinTemplate
             // 
             // rgConvertedFiles
             // 
-            this.rgConvertedFiles.AutoGenerateProgressColorWhenHigh = true;
-            this.rgConvertedFiles.AutoGenerateProgressColorWhenLow = false;
             this.rgConvertedFiles.BackColor = System.Drawing.Color.Transparent;
             this.rgConvertedFiles.Font = new System.Drawing.Font("Century Gothic", 18F);
-            this.rgConvertedFiles.LighteningFactor = 70;
             this.rgConvertedFiles.Location = new System.Drawing.Point(387, 51);
             this.rgConvertedFiles.Margin = new System.Windows.Forms.Padding(10, 12, 10, 12);
             this.rgConvertedFiles.Maximum = 100;
@@ -876,36 +831,20 @@ namespace MaterialSkinTemplate
             this.rgConvertedFiles.Name = "rgConvertedFiles";
             this.rgConvertedFiles.Prefix = "";
             this.rgConvertedFiles.ProgressBackColor = System.Drawing.Color.Thistle;
-            this.rgConvertedFiles.ProgressBgColor = System.Drawing.Color.Thistle;
-            this.rgConvertedFiles.ProgressCap = Bunifu.UI.WinForms.BunifuRadialGauge.CapStyles.Round;
             this.rgConvertedFiles.ProgressColor = System.Drawing.Color.Orchid;
-            this.rgConvertedFiles.ProgressColor1 = System.Drawing.Color.Orchid;
-            this.rgConvertedFiles.ProgressColor2 = System.Drawing.Color.Orchid;
-            this.rgConvertedFiles.ProgressColorHigh = System.Drawing.Color.Orchid;
-            this.rgConvertedFiles.ProgressColorLow = System.Drawing.Color.Orchid;
-            this.rgConvertedFiles.ProgressHighValueMark = 70;
-            this.rgConvertedFiles.RangeEnd = 100;
-            this.rgConvertedFiles.RangeLabelsColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.rgConvertedFiles.RangeLabelsFont = new System.Drawing.Font("Segoe UI", 8F);
-            this.rgConvertedFiles.RangeStart = 0;
-            this.rgConvertedFiles.ShowRangeLabels = true;
             this.rgConvertedFiles.ShowValueLabel = true;
             this.rgConvertedFiles.Size = new System.Drawing.Size(307, 232);
             this.rgConvertedFiles.Suffix = "";
             this.rgConvertedFiles.TabIndex = 2;
             this.rgConvertedFiles.Thickness = 30;
             this.rgConvertedFiles.Value = 40;
-            this.rgConvertedFiles.ValueByTransition = 40;
             this.rgConvertedFiles.ValueLabelColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.rgConvertedFiles.WarningMark = 70;
             // 
             // rgActualApplied
             // 
-            this.rgActualApplied.AutoGenerateProgressColorWhenHigh = true;
-            this.rgActualApplied.AutoGenerateProgressColorWhenLow = false;
             this.rgActualApplied.BackColor = System.Drawing.Color.Transparent;
             this.rgActualApplied.Font = new System.Drawing.Font("Century Gothic", 18F);
-            this.rgActualApplied.LighteningFactor = 70;
             this.rgActualApplied.Location = new System.Drawing.Point(719, 51);
             this.rgActualApplied.Margin = new System.Windows.Forms.Padding(10, 12, 10, 12);
             this.rgActualApplied.Maximum = 100;
@@ -913,36 +852,20 @@ namespace MaterialSkinTemplate
             this.rgActualApplied.Name = "rgActualApplied";
             this.rgActualApplied.Prefix = "";
             this.rgActualApplied.ProgressBackColor = System.Drawing.Color.MistyRose;
-            this.rgActualApplied.ProgressBgColor = System.Drawing.Color.MistyRose;
-            this.rgActualApplied.ProgressCap = Bunifu.UI.WinForms.BunifuRadialGauge.CapStyles.Round;
             this.rgActualApplied.ProgressColor = System.Drawing.Color.Tomato;
-            this.rgActualApplied.ProgressColor1 = System.Drawing.Color.Tomato;
-            this.rgActualApplied.ProgressColor2 = System.Drawing.Color.Tomato;
-            this.rgActualApplied.ProgressColorHigh = System.Drawing.Color.Tomato;
-            this.rgActualApplied.ProgressColorLow = System.Drawing.Color.Tomato;
-            this.rgActualApplied.ProgressHighValueMark = 70;
-            this.rgActualApplied.RangeEnd = 100;
-            this.rgActualApplied.RangeLabelsColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.rgActualApplied.RangeLabelsFont = new System.Drawing.Font("Segoe UI", 8F);
-            this.rgActualApplied.RangeStart = 0;
-            this.rgActualApplied.ShowRangeLabels = true;
             this.rgActualApplied.ShowValueLabel = true;
             this.rgActualApplied.Size = new System.Drawing.Size(307, 232);
             this.rgActualApplied.Suffix = "";
             this.rgActualApplied.TabIndex = 2;
             this.rgActualApplied.Thickness = 30;
             this.rgActualApplied.Value = 40;
-            this.rgActualApplied.ValueByTransition = 40;
             this.rgActualApplied.ValueLabelColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.rgActualApplied.WarningMark = 70;
             // 
             // rgActualChanged
             // 
-            this.rgActualChanged.AutoGenerateProgressColorWhenHigh = true;
-            this.rgActualChanged.AutoGenerateProgressColorWhenLow = false;
             this.rgActualChanged.BackColor = System.Drawing.Color.Transparent;
             this.rgActualChanged.Font = new System.Drawing.Font("Century Gothic", 18F);
-            this.rgActualChanged.LighteningFactor = 70;
             this.rgActualChanged.Location = new System.Drawing.Point(30, 51);
             this.rgActualChanged.Margin = new System.Windows.Forms.Padding(10, 12, 10, 12);
             this.rgActualChanged.Maximum = 100;
@@ -950,26 +873,13 @@ namespace MaterialSkinTemplate
             this.rgActualChanged.Name = "rgActualChanged";
             this.rgActualChanged.Prefix = "";
             this.rgActualChanged.ProgressBackColor = System.Drawing.Color.LightBlue;
-            this.rgActualChanged.ProgressBgColor = System.Drawing.Color.LightBlue;
-            this.rgActualChanged.ProgressCap = Bunifu.UI.WinForms.BunifuRadialGauge.CapStyles.Round;
             this.rgActualChanged.ProgressColor = System.Drawing.Color.DodgerBlue;
-            this.rgActualChanged.ProgressColor1 = System.Drawing.Color.DodgerBlue;
-            this.rgActualChanged.ProgressColor2 = System.Drawing.Color.DodgerBlue;
-            this.rgActualChanged.ProgressColorHigh = System.Drawing.Color.DodgerBlue;
-            this.rgActualChanged.ProgressColorLow = System.Drawing.Color.DodgerBlue;
-            this.rgActualChanged.ProgressHighValueMark = 70;
-            this.rgActualChanged.RangeEnd = 100;
-            this.rgActualChanged.RangeLabelsColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.rgActualChanged.RangeLabelsFont = new System.Drawing.Font("Segoe UI", 8F);
-            this.rgActualChanged.RangeStart = 0;
-            this.rgActualChanged.ShowRangeLabels = true;
             this.rgActualChanged.ShowValueLabel = true;
             this.rgActualChanged.Size = new System.Drawing.Size(307, 232);
             this.rgActualChanged.Suffix = "%";
             this.rgActualChanged.TabIndex = 2;
             this.rgActualChanged.Thickness = 30;
             this.rgActualChanged.Value = 40;
-            this.rgActualChanged.ValueByTransition = 40;
             this.rgActualChanged.ValueLabelColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.rgActualChanged.WarningMark = 70;
             // 
@@ -988,11 +898,8 @@ namespace MaterialSkinTemplate
             // 
             // rgConvertedCost
             // 
-            this.rgConvertedCost.AutoGenerateProgressColorWhenHigh = true;
-            this.rgConvertedCost.AutoGenerateProgressColorWhenLow = false;
             this.rgConvertedCost.BackColor = System.Drawing.Color.Transparent;
             this.rgConvertedCost.Font = new System.Drawing.Font("Century Gothic", 18F);
-            this.rgConvertedCost.LighteningFactor = 70;
             this.rgConvertedCost.Location = new System.Drawing.Point(1499, 135);
             this.rgConvertedCost.Margin = new System.Windows.Forms.Padding(10, 12, 10, 12);
             this.rgConvertedCost.Maximum = 100;
@@ -1000,36 +907,20 @@ namespace MaterialSkinTemplate
             this.rgConvertedCost.Name = "rgConvertedCost";
             this.rgConvertedCost.Prefix = "";
             this.rgConvertedCost.ProgressBackColor = System.Drawing.Color.LightGoldenrodYellow;
-            this.rgConvertedCost.ProgressBgColor = System.Drawing.Color.LightGoldenrodYellow;
-            this.rgConvertedCost.ProgressCap = Bunifu.UI.WinForms.BunifuRadialGauge.CapStyles.Round;
             this.rgConvertedCost.ProgressColor = System.Drawing.Color.Gold;
-            this.rgConvertedCost.ProgressColor1 = System.Drawing.Color.Gold;
-            this.rgConvertedCost.ProgressColor2 = System.Drawing.Color.Gold;
-            this.rgConvertedCost.ProgressColorHigh = System.Drawing.Color.Gold;
-            this.rgConvertedCost.ProgressColorLow = System.Drawing.Color.Gold;
-            this.rgConvertedCost.ProgressHighValueMark = 70;
-            this.rgConvertedCost.RangeEnd = 100;
-            this.rgConvertedCost.RangeLabelsColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.rgConvertedCost.RangeLabelsFont = new System.Drawing.Font("Segoe UI", 8F);
-            this.rgConvertedCost.RangeStart = 0;
-            this.rgConvertedCost.ShowRangeLabels = true;
             this.rgConvertedCost.ShowValueLabel = true;
             this.rgConvertedCost.Size = new System.Drawing.Size(307, 232);
             this.rgConvertedCost.Suffix = "";
             this.rgConvertedCost.TabIndex = 2;
             this.rgConvertedCost.Thickness = 30;
             this.rgConvertedCost.Value = 40;
-            this.rgConvertedCost.ValueByTransition = 40;
             this.rgConvertedCost.ValueLabelColor = System.Drawing.Color.FromArgb(((int)(((byte)(222)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.rgConvertedCost.WarningMark = 70;
             // 
             // rgConvertedCount
             // 
-            this.rgConvertedCount.AutoGenerateProgressColorWhenHigh = true;
-            this.rgConvertedCount.AutoGenerateProgressColorWhenLow = false;
             this.rgConvertedCount.BackColor = System.Drawing.Color.Transparent;
             this.rgConvertedCount.Font = new System.Drawing.Font("Century Gothic", 18F);
-            this.rgConvertedCount.LighteningFactor = 70;
             this.rgConvertedCount.Location = new System.Drawing.Point(1139, 135);
             this.rgConvertedCount.Margin = new System.Windows.Forms.Padding(10, 12, 10, 12);
             this.rgConvertedCount.Maximum = 100;
@@ -1037,26 +928,13 @@ namespace MaterialSkinTemplate
             this.rgConvertedCount.Name = "rgConvertedCount";
             this.rgConvertedCount.Prefix = "";
             this.rgConvertedCount.ProgressBackColor = System.Drawing.Color.LightGreen;
-            this.rgConvertedCount.ProgressBgColor = System.Drawing.Color.LightGreen;
-            this.rgConvertedCount.ProgressCap = Bunifu.UI.WinForms.BunifuRadialGauge.CapStyles.Round;
             this.rgConvertedCount.ProgressColor = System.Drawing.Color.ForestGreen;
-            this.rgConvertedCount.ProgressColor1 = System.Drawing.Color.ForestGreen;
-            this.rgConvertedCount.ProgressColor2 = System.Drawing.Color.ForestGreen;
-            this.rgConvertedCount.ProgressColorHigh = System.Drawing.Color.ForestGreen;
-            this.rgConvertedCount.ProgressColorLow = System.Drawing.Color.ForestGreen;
-            this.rgConvertedCount.ProgressHighValueMark = 70;
-            this.rgConvertedCount.RangeEnd = 100;
-            this.rgConvertedCount.RangeLabelsColor = System.Drawing.SystemColors.ControlText;
-            this.rgConvertedCount.RangeLabelsFont = new System.Drawing.Font("Segoe UI", 8F);
-            this.rgConvertedCount.RangeStart = 0;
-            this.rgConvertedCount.ShowRangeLabels = true;
             this.rgConvertedCount.ShowValueLabel = true;
             this.rgConvertedCount.Size = new System.Drawing.Size(307, 232);
             this.rgConvertedCount.Suffix = "";
             this.rgConvertedCount.TabIndex = 2;
             this.rgConvertedCount.Thickness = 30;
             this.rgConvertedCount.Value = 40;
-            this.rgConvertedCount.ValueByTransition = 40;
             this.rgConvertedCount.ValueLabelColor = System.Drawing.SystemColors.ControlText;
             this.rgConvertedCount.WarningMark = 70;
             // 
@@ -1084,7 +962,6 @@ namespace MaterialSkinTemplate
             // 
             // dgvQueryResult
             // 
-            this.dgvQueryResult.AllowCustomTheming = false;
             this.dgvQueryResult.AllowUserToAddRows = false;
             this.dgvQueryResult.AllowUserToDeleteRows = false;
             this.dgvQueryResult.AllowUserToOrderColumns = true;
@@ -1106,24 +983,6 @@ namespace MaterialSkinTemplate
             dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvQueryResult.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
             this.dgvQueryResult.ColumnHeadersHeight = 40;
-            this.dgvQueryResult.CurrentTheme.AlternatingRowsStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(191)))), ((int)(((byte)(191)))), ((int)(((byte)(223)))));
-            this.dgvQueryResult.CurrentTheme.AlternatingRowsStyle.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.dgvQueryResult.CurrentTheme.AlternatingRowsStyle.ForeColor = System.Drawing.Color.Black;
-            this.dgvQueryResult.CurrentTheme.AlternatingRowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(102)))), ((int)(((byte)(178)))));
-            this.dgvQueryResult.CurrentTheme.AlternatingRowsStyle.SelectionForeColor = System.Drawing.Color.White;
-            this.dgvQueryResult.CurrentTheme.BackColor = System.Drawing.Color.Navy;
-            this.dgvQueryResult.CurrentTheme.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(178)))), ((int)(((byte)(178)))), ((int)(((byte)(216)))));
-            this.dgvQueryResult.CurrentTheme.HeaderStyle.BackColor = System.Drawing.Color.Navy;
-            this.dgvQueryResult.CurrentTheme.HeaderStyle.Font = new System.Drawing.Font("Segoe UI Semibold", 11.75F, System.Drawing.FontStyle.Bold);
-            this.dgvQueryResult.CurrentTheme.HeaderStyle.ForeColor = System.Drawing.Color.White;
-            this.dgvQueryResult.CurrentTheme.HeaderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(102)))));
-            this.dgvQueryResult.CurrentTheme.HeaderStyle.SelectionForeColor = System.Drawing.Color.White;
-            this.dgvQueryResult.CurrentTheme.Name = null;
-            this.dgvQueryResult.CurrentTheme.RowsStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(204)))), ((int)(((byte)(204)))), ((int)(((byte)(229)))));
-            this.dgvQueryResult.CurrentTheme.RowsStyle.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.dgvQueryResult.CurrentTheme.RowsStyle.ForeColor = System.Drawing.Color.Black;
-            this.dgvQueryResult.CurrentTheme.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(102)))), ((int)(((byte)(102)))), ((int)(((byte)(178)))));
-            this.dgvQueryResult.CurrentTheme.RowsStyle.SelectionForeColor = System.Drawing.Color.White;
             dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(204)))), ((int)(((byte)(204)))), ((int)(((byte)(229)))));
             dataGridViewCellStyle9.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
@@ -1135,12 +994,11 @@ namespace MaterialSkinTemplate
             this.dgvQueryResult.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvQueryResult.EnableHeadersVisualStyles = false;
             this.dgvQueryResult.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(178)))), ((int)(((byte)(178)))), ((int)(((byte)(216)))));
-            this.dgvQueryResult.HeaderBackColor = System.Drawing.Color.Navy;
-            this.dgvQueryResult.HeaderBgColor = System.Drawing.Color.Empty;
-            this.dgvQueryResult.HeaderForeColor = System.Drawing.Color.White;
             this.dgvQueryResult.Location = new System.Drawing.Point(0, 0);
             this.dgvQueryResult.Margin = new System.Windows.Forms.Padding(4);
             this.dgvQueryResult.Name = "dgvQueryResult";
+            this.dgvQueryResult.Style = MetroFramework.MetroColorStyle.Blue;
+            this.dgvQueryResult.Theme = MetroFramework.MetroThemeStyle.Light;
             this.dgvQueryResult.ReadOnly = true;
             this.dgvQueryResult.RowHeadersVisible = false;
             this.dgvQueryResult.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.AutoSizeToAllHeaders;
@@ -1148,7 +1006,6 @@ namespace MaterialSkinTemplate
             this.dgvQueryResult.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvQueryResult.Size = new System.Drawing.Size(1857, 512);
             this.dgvQueryResult.TabIndex = 3;
-            this.dgvQueryResult.Theme = Bunifu.UI.WinForms.BunifuDataGridView.PresetThemes.Navy;
             // 
             // panel4
             // 
@@ -1689,7 +1546,6 @@ namespace MaterialSkinTemplate
             // 
             // dgvFileQuery
             // 
-            this.dgvFileQuery.AllowCustomTheming = false;
             this.dgvFileQuery.AllowUserToAddRows = false;
             dataGridViewCellStyle10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(206)))), ((int)(((byte)(236)))), ((int)(((byte)(219)))));
             dataGridViewCellStyle10.ForeColor = System.Drawing.Color.Black;
@@ -1708,24 +1564,6 @@ namespace MaterialSkinTemplate
             dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvFileQuery.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
             this.dgvFileQuery.ColumnHeadersHeight = 40;
-            this.dgvFileQuery.CurrentTheme.AlternatingRowsStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(206)))), ((int)(((byte)(236)))), ((int)(((byte)(219)))));
-            this.dgvFileQuery.CurrentTheme.AlternatingRowsStyle.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.dgvFileQuery.CurrentTheme.AlternatingRowsStyle.ForeColor = System.Drawing.Color.Black;
-            this.dgvFileQuery.CurrentTheme.AlternatingRowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(209)))), ((int)(((byte)(169)))));
-            this.dgvFileQuery.CurrentTheme.AlternatingRowsStyle.SelectionForeColor = System.Drawing.Color.Black;
-            this.dgvFileQuery.CurrentTheme.BackColor = System.Drawing.Color.MediumSeaGreen;
-            this.dgvFileQuery.CurrentTheme.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(232)))), ((int)(((byte)(212)))));
-            this.dgvFileQuery.CurrentTheme.HeaderStyle.BackColor = System.Drawing.Color.MediumSeaGreen;
-            this.dgvFileQuery.CurrentTheme.HeaderStyle.Font = new System.Drawing.Font("Segoe UI Semibold", 11.75F, System.Drawing.FontStyle.Bold);
-            this.dgvFileQuery.CurrentTheme.HeaderStyle.ForeColor = System.Drawing.Color.White;
-            this.dgvFileQuery.CurrentTheme.HeaderStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(143)))), ((int)(((byte)(90)))));
-            this.dgvFileQuery.CurrentTheme.HeaderStyle.SelectionForeColor = System.Drawing.Color.White;
-            this.dgvFileQuery.CurrentTheme.Name = null;
-            this.dgvFileQuery.CurrentTheme.RowsStyle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(216)))), ((int)(((byte)(239)))), ((int)(((byte)(226)))));
-            this.dgvFileQuery.CurrentTheme.RowsStyle.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
-            this.dgvFileQuery.CurrentTheme.RowsStyle.ForeColor = System.Drawing.Color.Black;
-            this.dgvFileQuery.CurrentTheme.RowsStyle.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(138)))), ((int)(((byte)(209)))), ((int)(((byte)(169)))));
-            this.dgvFileQuery.CurrentTheme.RowsStyle.SelectionForeColor = System.Drawing.Color.Black;
             dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(216)))), ((int)(((byte)(239)))), ((int)(((byte)(226)))));
             dataGridViewCellStyle12.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold);
@@ -1737,12 +1575,11 @@ namespace MaterialSkinTemplate
             this.dgvFileQuery.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvFileQuery.EnableHeadersVisualStyles = false;
             this.dgvFileQuery.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(196)))), ((int)(((byte)(232)))), ((int)(((byte)(212)))));
-            this.dgvFileQuery.HeaderBackColor = System.Drawing.Color.MediumSeaGreen;
-            this.dgvFileQuery.HeaderBgColor = System.Drawing.Color.Empty;
-            this.dgvFileQuery.HeaderForeColor = System.Drawing.Color.White;
             this.dgvFileQuery.Location = new System.Drawing.Point(0, 106);
             this.dgvFileQuery.Margin = new System.Windows.Forms.Padding(4);
             this.dgvFileQuery.Name = "dgvFileQuery";
+            this.dgvFileQuery.Style = MetroFramework.MetroColorStyle.Teal;
+            this.dgvFileQuery.Theme = MetroFramework.MetroThemeStyle.Light;
             this.dgvFileQuery.ReadOnly = true;
             this.dgvFileQuery.RowHeadersVisible = false;
             this.dgvFileQuery.RowHeadersWidth = 62;
@@ -1751,7 +1588,6 @@ namespace MaterialSkinTemplate
             this.dgvFileQuery.ShowEditingIcon = false;
             this.dgvFileQuery.Size = new System.Drawing.Size(1857, 526);
             this.dgvFileQuery.TabIndex = 1;
-            this.dgvFileQuery.Theme = Bunifu.UI.WinForms.BunifuDataGridView.PresetThemes.MediumSeaGreen;
             this.dgvFileQuery.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvFileQuery_CellContentDoubleClick);
             // 
             // materialCard5
@@ -2003,11 +1839,11 @@ namespace MaterialSkinTemplate
         private MaterialSkin.Controls.MaterialButton btnCMP;
         private MaterialSkin.Controls.MaterialLabel materialLabel4;
         private MaterialSkin.Controls.MaterialButton btnVerify;
-        private FastBunifuDGV dgvResult;
+        private JBAM.UI.Controls.FastMetroGrid dgvResult;
         private MaterialSkin.Controls.MaterialLabel lbLog;
         private System.Windows.Forms.PictureBox pictureBox1;
         private MaterialSkin.Controls.MaterialLabel lbBuild;
-        private FastBunifuDGV dgvNGList;
+        private JBAM.UI.Controls.FastMetroGrid dgvNGList;
         private MaterialSkin.Controls.MaterialLabel materialLabel7;
         private MaterialSkin.Controls.MaterialLabel materialLabel6;
         private MaterialSkin.Controls.MaterialLabel materialLabel5;
@@ -2015,19 +1851,19 @@ namespace MaterialSkinTemplate
         private MetroFramework.Controls.MetroButton btnDownNG;
         private Krypton.Toolkit.KryptonComboBox ddPjt;
         private System.Windows.Forms.Label lbActualChanged;
-        private Bunifu.UI.WinForms.BunifuRadialGauge rgActualChanged;
+        private JBAM.UI.Controls.MetroRadialGauge rgActualChanged;
         private MaterialSkin.Controls.MaterialCard materialCard2;
-        private Bunifu.UI.WinForms.BunifuRadialGauge rgConvertedCount;
-        private Bunifu.UI.WinForms.BunifuRadialGauge rgConvertedCost;
-        private Bunifu.UI.WinForms.BunifuRadialGauge rgActualApplied;
-        private Bunifu.UI.WinForms.BunifuRadialGauge rgConvertedFiles;
+        private JBAM.UI.Controls.MetroRadialGauge rgConvertedCount;
+        private JBAM.UI.Controls.MetroRadialGauge rgConvertedCost;
+        private JBAM.UI.Controls.MetroRadialGauge rgActualApplied;
+        private JBAM.UI.Controls.MetroRadialGauge rgConvertedFiles;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label5;
         private Krypton.Toolkit.KryptonComboBox ddQueryPjt;
-        private FastBunifuDGV dgvQueryResult;
+        private JBAM.UI.Controls.FastMetroGrid dgvQueryResult;
         private MaterialSkin.Controls.MaterialLabel materialLabel8;
         private MaterialSkin.Controls.MaterialTextBox tbFileKey;
         private MaterialSkin.Controls.MaterialLabel materialLabel9;
@@ -2060,7 +1896,7 @@ namespace MaterialSkinTemplate
         private System.Windows.Forms.PictureBox pictureBox6;
         private System.Windows.Forms.TabPage tabPage5;
         private MaterialSkin.Controls.MaterialCard materialCard5;
-        private FastBunifuDGV dgvFileQuery;
+        private JBAM.UI.Controls.FastMetroGrid dgvFileQuery;
         private MaterialSkin.Controls.MaterialLabel materialLabel16;
         private Krypton.Toolkit.KryptonComboBox ddFileQueryLine;
         private MetroFramework.Controls.MetroButton btnDownFileQuery;

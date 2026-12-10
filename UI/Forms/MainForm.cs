@@ -14,7 +14,9 @@ using System.IO;
 using DataTable = System.Data.DataTable;
 using Application = System.Windows.Forms.Application;
 using Font = System.Drawing.Font;
-using Bunifu.UI.WinForms;
+using JBAM.UI.Controls;
+using JBAM.Services;
+using JBAM.Models;
 
 using System.Data.SQLite;
 using System.Reflection;
@@ -53,24 +55,20 @@ namespace MaterialSkinTemplate
         private JLicenceUser lic = new JLicenceUser();
 
         private SqlConnection _conn;
+        private FrmLinkService _frmLinkService;
+        private VerificationService _verificationService;
+        private ResultRepository _resultRepository;
+        private readonly ChartService _chartService = new ChartService();
 
         public MainForm()
         {
-            if (util.IsExpireDateCheck())
+            // 만료일·MAC·BAM 앱·그룹은 JLic.Core 가 jlab.lic 에서 검증한다.
+            if (!util.GetLicenseVerifiedUser(null, out lic))
             {
-                util.PopUp_Error("Expired! Please contact comi.jang@samsung.com");                
-                return;
-            }
-
-            if (!util.GetLicenseVerifiedUser(util.GetLocalMacAddress(), out lic))
-            {
-                util.PopUp_Error("Not Valid License! Please contact comi.jang@samsung.com");
-                return;
-            }
-
-            if (!lic.AuthorizedGroup.Equals("Admin") && !lic.AuthorizedGroup.Equals("SCS") && !lic.AuthorizedGroup.Equals("SDS"))
-            {
-                util.PopUp_Error("Not Valid License! Please contact comi.jang@samsung.com");
+                string detail = string.IsNullOrEmpty(util.LastLicenseError)
+                    ? "Not Valid License! Please contact comi.jang@samsung.com"
+                    : util.LastLicenseError;
+                util.PopUp_Error(detail);
                 return;
             }
 
@@ -94,12 +92,22 @@ namespace MaterialSkinTemplate
             set.LogPath = Application.StartupPath + "\\Log\\";
             log = new LogClass(set);
 
-            //DGV Style
-            dgvResult.CurrentTheme.HeaderStyle.Font = new Font("Seogoe UI", 10, FontStyle.Regular);
-            dgvResult.CurrentTheme.RowsStyle.Font = new Font("Seogoe UI", 10, FontStyle.Regular);
+            _frmLinkService = new FrmLinkService(util, log);
+            _verificationService = new VerificationService(
+                IsMatched,
+                IsMatchedLN,
+                util.IsStringContains,
+                msg => log.WriteLog(msg),
+                util.PopUp_Error);
+            _resultRepository = new ResultRepository(
+                sQLite,
+                util,
+                msg => log.WriteLog(msg),
+                util.PopUp_Error);
 
-            string mac = util.GetLocalMacAddress();
-            string Encrypted = util.MD5HashEncrypt(mac);
+            // Metro grid font
+            dgvResult.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Regular);
+            dgvResult.DefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Regular);
 
             lbBuild.Text = $"Build Version {DateTime.Now.ToShortDateString()} jLabs Samsung SDS 2025";
 
@@ -136,104 +144,16 @@ namespace MaterialSkinTemplate
 
         private bool IsLinkSuccess(string DBName = "WEBDB", bool fInit = false)
         {
-            string DBNAME = DBName;
-
-            string DBURL = "109.156.31.172", DBID = "sdsadmin", DBPASSWORD = "1qaz3edc4rfv%";
-            string strconn = string.Format(" Data Source={0};" +
-                "Initial Catalog={1};" +
-                "Persist Security Info=false;Integrated Security=false;User ID={2};" +
-                "Password={3};" +
-                "enlist=true;Connection Timeout=1;" +
-                "MultiSubnetFailover=True;Pooling=False;", DBURL, DBNAME, DBID, DBPASSWORD);
-
-            try
-            {
-                _conn = new SqlConnection(strconn);
-
-                log.WriteLog($"[SQL] Try to access db...IP:{DBURL} Name:{DBNAME} UserID:{DBID} Pwd:{DBPASSWORD}");
-
-                _conn.Open();
-                log.WriteLog($"[SQL] Connection State: {_conn.State}");
-
-                if (_conn.State == ConnectionState.Open)
-                {
-                    //MetroMessageBox.Show(this, "Connecton Open", "DB Access Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return true;
-                }
-                else
-                {
-                    if (!fInit)
-                        MetroMessageBox.Show(this, "Can't access FRM DB Server, Please Check your DB Safer", "DB Access Errror", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return false;
-                }
-            }
-            catch (Exception ex)
-            {
-                log.WriteLog($"[SQL][Try Access] catch error {ex.Message}");
-                if (!fInit)
-                    MetroMessageBox.Show(this, "Can't access FRM DB Server, Please Check your DB Safer", "DB Access Errror", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return false; 
-            }
+            bool ok = _frmLinkService.TryConnect(this, DBName, fInit);
+            _conn = _frmLinkService.Connection;
+            return ok;
         }
 
-        private string GetFRMDBName(string title)
-        {
-            //24.09.09 SiteCode - FRM 연동을 위해서 꼭 필요
-            if (util.IsStringContains(title, "_TEN_")) return "A1";
-            else if (util.IsStringContains(title, "P4-1")) return "P4-1";
-            else if (util.IsStringContains(title, "P4-2")) return "P4-2";
-            else if (util.IsStringContains(title, "P4-3")) return "P4-3";
-            else if (util.IsStringContains(title, "P4-4")) return "P4-4";
-            else if (util.IsStringContains(title, "NRD")) return "NRD";
-            else if (util.IsStringContains(title, "C2")) return "C2";
-            else if (util.IsStringContains(title, "C3")) return "C3";
-            else if (util.IsStringContains(title, "C4")) return "C4";
-            else if (util.IsStringContains(title, "C5")) return "C5";
-            else if (util.IsStringContains(title, "X2-1")) return "X2";
-            else if (util.IsStringContains(title, "X2-2")) return "X2_2";
-            else if (util.IsStringContains(title, "M-PJT")) return "X1";
+        private string GetFRMDBName(string title) => _frmLinkService.GetDbName(title);
 
-            return "ERROR";
-        }
+        private string GetFRMProjectCode(string title) => _frmLinkService.GetProjectCode(title);
 
-        private string GetFRMProjectCode(string title)
-        {
-            //24.09.09 SiteCode - FRM 연동을 위해서 꼭 필요
-            if (util.IsStringContains(title, "_TEN_")) return "A1";
-            else if (util.IsStringContains(title, "P4-1")) return "P4-1";
-            else if (util.IsStringContains(title, "P4-2")) return "P4-2";
-            else if (util.IsStringContains(title, "P4-3")) return "P4-3";
-            else if (util.IsStringContains(title, "P4-4")) return "P4-4";
-            else if (util.IsStringContains(title, "NRD")) return "NRD";
-            else if (util.IsStringContains(title, "C2")) return "C2";
-            else if (util.IsStringContains(title, "C3")) return "C3";
-            else if (util.IsStringContains(title, "C4")) return "C4";
-            else if (util.IsStringContains(title, "C5")) return "C5";
-            else if (util.IsStringContains(title, "X2-1")) return "X2";
-            else if (util.IsStringContains(title, "X2-2")) return "X2-2";
-            else if (util.IsStringContains(title, "M-PJT")) return "X1";
-
-            return "ERROR";
-        }
-
-        private string GetKeyNameFromFileTitle(string title)
-        {
-            int nStartIndex = 0;
-
-            if (util.IsStringContains(title, "X2"))
-                nStartIndex = title.LastIndexOf(@"X2") + 3;
-            else if (util.IsStringContains(title, "M-PJT"))
-                nStartIndex = title.LastIndexOf(@"M-PJT");
-            else if (util.IsStringContains(title, "_TEN_"))
-                nStartIndex = title.LastIndexOf(@"TEN");
-            //else if (util.IsStringContains(DocumentData.filename, "T_"))
-            //    nStartIndex = title.LastIndexOf(@"T_");
-
-            if (nStartIndex != 0)
-                return title.Substring(nStartIndex);
-            else //nStartIndex = 0
-                return title;
-        }
+        private string GetKeyNameFromFileTitle(string title) => _frmLinkService.GetKeyNameFromFileTitle(title);
 
         private void GetFRMBIMGroupData(CheckFileData file)
         {
@@ -1393,203 +1313,18 @@ namespace MaterialSkinTemplate
 
         private bool VerifyData(CheckFileData fd)
         {
-            //INSTANCE 
-            //=> 인스턴스 리포트에서 결국 보는것은 id, ln, tag, ut 4가지 항목 뿐
-            if (fd.cmpInsAdd + fd.cmpInsDel + fd.cmpInsMod > 0) //instance에 변화가 있는 경우
-            {
-                //Check Validity
-                if (fd.s5dInstanceSet == null || fd.s5dInstanceSet.Count == 0)
-                {
-                    util.PopUp_Error($"Should read instance report file FIRST! {fd.filekey}");
-                    return false;
-                }
-
-                log.WriteLog($"{fd.filename} => INS: {fd.s5dInstanceSet.Count}EA, CON: {fd.s5dConnectorSet.Count}EA");
-                
-                //Check per file
-                foreach (var rvt_ins in fd.cmpInstanceSet)
-                {
-                    //신규추가된 객체는 instance report에서 instance id 유무만 확인
-                    if (rvt_ins.state.Equals(Define.ADD))
-                    {
-                        var tag = fd.s5dInstanceSet.Find(x => x.originalRevitID == rvt_ins.instanceId);
-                        if (tag == null)
-                        {
-                            log.WriteLog($"NOT MATCHED! Excel:{rvt_ins.instanceId} FRM: NULL");
-
-                            fd.s5dInsAddMisMatched++;
-                            rvt_ins.verifyResult = $"iADD";
-                            fd.InstanceNGList.Add(rvt_ins);
-                        }
-                        else //정상 처리된 case
-                        {
-                            rvt_ins.originalRevitID = tag.instanceId;
-                            rvt_ins.changed = "Added";
-                            rvt_ins.verifyResult = "OK";
-                        }
-                    }
-                    //삭제된 객체는 instance report에서 instance id 유무만 확인
-                    else if (rvt_ins.state.Equals(Define.DEL))
-                    {
-                        var tag = fd.s5dInstanceSet.Find(x => x.originalRevitID == rvt_ins.instanceId);
-                        if (tag != null)
-                        {
-                            fd.s5dInsDelMisMatched++;
-                            rvt_ins.verifyResult = $"iDEL";
-                            fd.InstanceNGList.Add(rvt_ins);
-                        }
-                        else //정상 처리된 case
-                        {
-                            rvt_ins.originalRevitID = rvt_ins.instanceId;
-                            rvt_ins.changed = "Deleted";
-                            rvt_ins.verifyResult = "OK";
-                        }
-                    }
-                    //변경된 객체는 instance report에서 lateral number, tag, ut 이하 3가지만 체크함
-                    else if (rvt_ins.state.Equals(Define.MOD))
-                    {
-                        InstanceRawData matched = fd.s5dInstanceSet.Find(x => x.originalRevitID == rvt_ins.instanceId);
-                        if (matched != null)
-                        {
-                            if (!IsMatchedLN(matched.ln, rvt_ins.ln)) log.WriteLog($"mimatched LN!!! mathced:{matched.ln} vs rvt_ins:{rvt_ins.ln}");
-                            if (!IsMatched(matched.tag, rvt_ins.tag)) log.WriteLog($"mimatched tag!!! mathced:{matched.tag} vs rvt_ins:{rvt_ins.tag}");
-                            //if (!IsMatched(matched.ut, rvt_ins.ut)) log.WriteLog($"mimatched ut!!! mathced:{matched.ut} vs rvt_ins:{rvt_ins.ut}");
-
-                            if (!IsMatchedLN(matched.ln, rvt_ins.ln) 
-                                ||!IsMatched(matched.tag, rvt_ins.tag))
-                                //||!IsMatched(matched.ut, rvt_ins.ut))
-                            {
-                                //rvt_ins.verifyResult = $"iMOD S5D:{matched.ln}/{matched.tag}/{matched.ut} != BIM:{rvt_ins.ln}/{rvt_ins.tag}/{rvt_ins.ut}";
-                                rvt_ins.verifyResult = $"iMOD S5D:{matched.ln}/{matched.tag} != BIM:{rvt_ins.ln}/{rvt_ins.tag}";
-                                log.WriteLog($"MisMatched! {rvt_ins.verifyResult}");
-                                fd.s5dInsModMisMatched++;
-                                fd.InstanceNGList.Add(rvt_ins);
-                            }
-                            else //정상 처리된 case
-                            {
-                                rvt_ins.originalRevitID = matched.instanceId;
-                                rvt_ins.verifyResult = "OK";
-                            }
-                        }
-                        else
-                        {
-                            rvt_ins.verifyResult = $"iMIS";
-                            log.WriteLog($"<VerifyData>[INS]  NOT FIND! {rvt_ins.instanceId}");
-                            fd.s5dInsModMisMatched++;
-                            fd.InstanceNGList.Add(rvt_ins);
-                        }
-                    }
-                }
-            }
-
-            //CONNECTOR 
-            //=> 신규/삭제는 체크하지 않고, 노즐의 경우만 bdi 체크만 하고 있다.
-            if (fd.cmpConAdd + fd.cmpConDel + fd.cmpConMod > 0) //connector 변화가 있는 경우
-            {
-                //Check Validity
-                if (fd.s5dConnectorSet == null || fd.s5dConnectorSet.Count == 0)
-                {
-                    util.PopUp_Error($"Should read connector report file FIRST! {fd.filekey}");
-                    return false;
-                }
-
-                //Check per file
-                foreach (var rvt_ins in fd.cmpConnectorSet)
-                {
-                    /*
-                    if (rvt_ins.state.Equals(Define.ADD))
-                    {
-                        if (!fd.cmpConnectorSet.Exists(x => x.originalRevitID == rvt_ins.instanceId))
-                            fd.s5dConAddMisMatched++;
-                    }
-                    else if (rvt_ins.state.Equals(Define.DEL))
-                    {
-                        if (fd.cmpInstanceSet.Exists(x => x.instanceId == rvt_ins.instanceId))
-                            fd.s5dConDelMisMatched++;
-                    }
-                    else*/
-                    if (rvt_ins.state.Equals(Define.MOD))
-                    {
-                        //노즐만 체크한다
-                        ConnectorRawData matched = fd.s5dConnectorSet.Find(x => x.instanceId == rvt_ins.instanceId
-                            && util.IsStringContains(x.information, "nozzle")
-                            //23.01.15
-                            //nozzle box의 경우 bdi 외 nozzle number도 체크한다
-                            && x.uniqueID == rvt_ins.uniqueID);
-                        if (matched != null)
-                        {
-                            if (!IsMatched(matched.bdi, rvt_ins.bdi))
-                            {
-                                rvt_ins.verifyResult = $"iMOD S5D:{matched.bdi} != BIM:{rvt_ins.bdi}";
-                                log.WriteLog($"MisMatched! {rvt_ins.verifyResult}");
-                                fd.s5dConModMisMatched++;
-                                fd.ConnectorNGList.Add(rvt_ins);
-                            }
-                        }
-                    }
-                }
-            }
-
-            fd.totalS5dMisMatched = fd.s5dInsAddMisMatched + fd.s5dInsDelMisMatched + fd.s5dInsModMisMatched + fd.s5dConModMisMatched;
-
-            //Result
-            if (fd.totalS5dMisMatched == 0)
-            {
-                fd.result = "OK";
-            }
-            else
-            {
-                fd.result = "NG";
-            }
-
-            return true;
+            return _verificationService.Verify(fd);
         }
 
         
         private void DB_InsertRawData(List<CheckFileData> list)
         {
-            foreach (var file in list)
-            {
-                string targetTable = Define.TABLE_NAME_X1;
-                List<string> queryList = new List<string>();
-
-                if (file.pjt.Equals(Define.PJT_X2_PH1)) targetTable = Define.TABLE_NAME_X21;
-                else if (file.pjt.Equals(Define.PJT_X2_PH2)) targetTable = Define.TABLE_NAME_X22;
-
-                log.WriteLog($"Target Table: {targetTable}");
-
-                foreach (var e in file.cmpInstanceSet)
-                {
-                    string query = $"'{file.filekey}', '{e.instanceId}', '{util.GetEmptyNullDefaultString(e.instanceName)}', '{e.state}', '{e.originalRevitID}', " +
-                        $"'{util.GetEmptyNullDefaultString(e.changed)}'," +
-                    $"'{util.GetEmptyNullDefaultString(e.verifyResult)}', '{DateTime.Today.ToString("yyyy/MM/dd", CultureInfo.InvariantCulture)}'";
-
-                    log.WriteLog(query);
-
-                    queryList.Add(query);
-                }
-
-                if (!sQLite.InsertList(targetTable, queryList)) { util.PopUp_Error("DB INSERT ERROR!"); }
-            }            
+            _resultRepository.InsertRawData(list);
         }
 
         private void DB_UpdateResultData(List<CheckFileData> list)
         {
-            //BIM 변환 카운트 값은 과거 이력 참조
-            List<string> queryList = new List<string>();
-            foreach (var fd in list)
-            {
-                //filekey를 사용하여 ref count값을 찾는 쿼리를 날린다.
-                int refBIMCount = sQLite.SelectSingleOut2($"select TotalCount from RefBIMCount where FileKey like '{fd.filekey}%'");
-
-                string query = $"'{fd.pjt}', '{fd.filekey}', '{fd.changedPer}', '{refBIMCount}', '{fd.totalCmpChanged}'," +
-                    $"'{fd.totalS5dMisMatched}', '{fd.cmpInsDel + fd.cmpInsAdd + fd.cmpInsMod}', '{fd.cmpConDel + fd.cmpConAdd + fd.cmpConMod}'," +
-                    $"'{fd.result}', '{DateTime.Today.ToString("yyyy/MM/dd", CultureInfo.InvariantCulture)}'";
-                queryList.Add(query);
-            }
-
-            if (!sQLite.InsertList(Define.TABLE_NAME_RESULT, queryList)) { util.PopUp_Error("DB INSERT ERROR!"); }
-
+            _resultRepository.UpdateResultData(list);
             util.PopUp_Warning("Done!");
         }
 
@@ -2265,89 +2000,25 @@ namespace MaterialSkinTemplate
 
         private void DrawChart()
         {
-            var list = m_chartData.FindAll(x => x.result.Equals("OK"));
-            var totalFiles = list.Count;
-            var totalCount = list.Sum(x => x.totalCount);
-            var totalActualApplied = list.Sum(x => x.totalChanged);
-            var totalCost = ((list.Sum(x => x.totalCount) * 46) / 185);// / 1000;
-
-            log.WriteLog($"[DrawChart] totalFiles:{totalFiles} totalCount:{totalCount} totalActualApplied:{totalActualApplied} totalCost:{totalCost} " +
+            var metrics = _chartService.Calculate(m_chartData);
+            log.WriteLog($"[DrawChart] totalFiles:{metrics.TotalFiles} totalCount:{metrics.TotalCount} totalActualApplied:{metrics.TotalActualApplied} totalCost:{metrics.TotalCost} " +
                 $"sumOfTotalFiles:{sumOfTotalFiles} ");
-                        
-            //
-            //-- Draw Total Manual Conversion File Chart --
-            //
-            rgConvertedFiles.Minimum = 0;
-            rgConvertedFiles.Maximum = sumOfTotalFiles;
-            //animation effect
-            rgConvertedFiles.Value = 0;
-            rgConvertedFiles.TransitionValue(totalFiles, 500);
-            //design
-            rgConvertedFiles.Thickness = 30;
-            rgConvertedFiles.Font = new Font("Century Gothic", 20F);
-            rgConvertedFiles.WarningMark = totalFiles + 1;
 
-            //
-            //-- Draw Total Conversion (by T company) Count Chart --
-            //
-            rgConvertedCount.Minimum = 0;
-            rgConvertedCount.Maximum = sumOfTotalCount;
-            //animation effect
-            rgConvertedCount.Value = 0;
-            rgConvertedCount.TransitionValue(totalCount, 500);
-            //design
-            rgConvertedCount.Thickness = 30;
-            rgConvertedCount.Font = new Font("Century Gothic", 20F);
-            rgConvertedCount.WarningMark = sumOfTotalCount + 1;
-
-            //
-            //-- Draw Total Actual Conversion Count Chart --
-            //
-            rgActualApplied.Minimum = 0;
-            rgActualApplied.Maximum = sumOfTotalChanged;
-            //animation effect
-            rgActualApplied.Value = 0;
-            rgActualApplied.TransitionValue(totalActualApplied, 500);
-            //design
-            rgActualApplied.Thickness = 30;
-            rgActualApplied.Font = new Font("Century Gothic", 20F);
-            rgActualApplied.WarningMark = rgActualApplied.Maximum + 1;
-
-            //
-            //-- Draw Total Cost Count Chart --
-            //
-            rgConvertedCost.Minimum = 0;
-            rgConvertedCost.Maximum = (int)Math.Ceiling((double)totalCost);
-            //animation effect
-            rgConvertedCost.Value = 0;
-            rgConvertedCost.TransitionValue(rgConvertedCost.Maximum, 500);
-            //design
-            rgConvertedCost.Thickness = 30;
-            rgConvertedCost.Font = new Font("Century Gothic", 20F);
-            rgConvertedCost.WarningMark = rgConvertedCost.Maximum +1;
-
-
-            //
-            //-- Draw Actual Changed (%) Chart --
-            //
-            rgActualChanged.Minimum = 0;
-            rgActualChanged.Maximum = 100;
-            //animation effect
-            rgActualChanged.Value = 0;
-            rgActualChanged.TransitionValue((int)Math.Ceiling((double)totalActualApplied / totalCount), 500);
-            //design
-            rgActualChanged.Thickness = 30;
-            rgActualChanged.Font = new Font("Century Gothic", 30F);
-            rgActualChanged.WarningMark = 99;
+            _chartService.BindGauges(
+                metrics,
+                sumOfTotalFiles,
+                sumOfTotalCount,
+                sumOfTotalChanged,
+                rgConvertedFiles,
+                rgConvertedCount,
+                rgActualApplied,
+                rgConvertedCost,
+                rgActualChanged);
         }
 
         private int GetRefBIMCount(string filename, int org)
         {
-            var num = sQLite.SelectSingleOut2($"select TotalCount from RefBIMCount where FileKey like '{filename}%'");
-            if (num < 5000)
-                return org;
-
-            return num;
+            return _resultRepository.GetRefBimCount(filename, org);
         }
 
         private void LoadChartData(string pjt)
@@ -2389,37 +2060,4 @@ namespace MaterialSkinTemplate
         #endregion
     }
 
-    class FastBunifuDGV : BunifuDataGridView
-    {
-        public FastBunifuDGV()
-        {
-            DoubleBuffered = true;
-        }
-    }
-
-    //25.08.13
-    //BIM FRM 데이터 저장
-    public class FRM_BIM_GROUP_DATA
-    {
-        public string BIMGroupName { get; set; }
-        public string InstanceID { get; set; }
-        //public long? InstanceID { get; set; }
-        public string NozzleUniqueID { get; set; }
-        //public long? NozzleUniqueID { get; set; }
-        public string NozzleNo { get; set; }
-        public Guid ConnectorGUID { get; set; }
-        public string BIMID { get; set; }
-        public string S5DID { get; set; } //BIM 모델링
-        public string InstanceName { get; set; }
-        public string ConnectorTag { get; set; }
-        public string Utility { get; set; }
-        public string Tag { get; set; }
-        public string LateralNumber { get; set; }
-        public string BDI { get; set; }
-        public string ConInfo { get; set; } //커넥터 설명
-        public double X { get; set; }
-        public double Y { get; set; }
-        public double Z { get; set; }
-        public string Changed { get; set; }
-    }
 }
