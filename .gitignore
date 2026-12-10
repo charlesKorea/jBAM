@@ -1,0 +1,36 @@
+# Visual Studio / build
+.vs/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.VC.db
+*.VC.VC.opendb
+
+# NuGet
+packages/
+*.nupkg
+!packages/repositories.config
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Temp / OS
+*.tmp
+*.temp
+*.log
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local secrets
+*.pfx
+*.snk
+.env
+**/Secrets/
