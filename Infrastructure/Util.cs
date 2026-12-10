@@ -17,10 +17,8 @@ using Application = System.Windows.Forms.Application;
 using Font = System.Drawing.Font;
 using ListView = System.Windows.Forms.ListView;
 using ComboBox = System.Windows.Forms.ComboBox;
-//using Bunifu.UI.WinForms;
 using System.Net.NetworkInformation;
 using System.Security.Cryptography;
-using Bunifu.UI.WinForms;
 using System.ComponentModel;
 
 using OfficeOpenXml;
@@ -1249,7 +1247,7 @@ namespace MaterialSkinTemplate
             Label_WriteText(label, $"Saved count {list.Count}", Color.FromArgb(50, 226, 128));
         }
 
-        public void DataGridView_Out2OpenExcelAdvanced(BunifuDataGridView dgv, string filename = "")
+        public void DataGridView_Out2OpenExcelAdvanced(DataGridView dgv, string filename = "")
         {
             Cursor.Current = Cursors.WaitCursor;
 
@@ -1686,61 +1684,6 @@ namespace MaterialSkinTemplate
             }
         }
 
-        /*
-        public void DataGridView_Out2OpenExcel(BunifuDataGridView dataGridView)
-        {
-            Cursor.Current = Cursors.WaitCursor;
-
-            if (dataGridView.Rows.Count == 0)
-            {
-                PopUp_Warning("출력할 데이터가 없습니다！");
-                return;
-            }
-
-            dataGridView.SelectAll();
-            DataObject dataObj = dataGridView.GetClipboardContent();
-            if (dataObj != null) Clipboard.SetDataObject(dataObj);
-
-            try
-            {
-                X.Application ExcelApp = new X.Application();
-                if (ExcelApp == null)
-                {
-                    PopUp_Warning("엑셀 프로그램 구동 오류！");
-                    return;
-                }
-
-                X.Workbooks workbooks = ExcelApp.Workbooks;
-                X.Workbook workbook = workbooks.Add(System.Reflection.Missing.Value); //For Summary
-                X.Worksheet worksheet = null;
-                worksheet = workbook.Sheets.Item[1] as X.Worksheet;
-
-                object misValue = System.Reflection.Missing.Value;
-
-                X.Range CR = (X.Range)worksheet.Cells[1, 1];
-                CR.Select();
-                worksheet.PasteSpecial(CR, Type.Missing, Type.Missing, Type.Missing, Type.Missing, Type.Missing, true);
-
-                SetCell_TableBorderLine(worksheet, "A1", DecToAlphabet(dataGridView.Columns.Count - 1) + (dataGridView.Rows.Count + 1).ToString());
-                SetCell_BackGroundColor(worksheet, "A1", DecToAlphabet(dataGridView.Columns.Count - 1) + "1", 255, 204, 0); //orange
-
-                var range = worksheet.get_Range("A1", DecToAlphabet(dataGridView.Columns.Count) + (dataGridView.Rows.Count + 1).ToString());
-                range.EntireColumn.AutoFit();
-
-                //엑셀 결과물 띄워놓기...작업할때 user가 건드리면?
-                ExcelApp.Visible = true;
-                ExcelApp.UserControl = false;
-            }
-            catch (Exception ex)
-            {
-                PopUp_Error(ex.Message);
-            }
-            finally
-            {
-                Cursor.Current = Cursors.Default;
-            }
-        }
-        */
 
         public void OpenRevitFileDialog(out string filePath, out string filename, string defPath = "")
         {
