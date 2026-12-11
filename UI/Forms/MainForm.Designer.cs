@@ -628,7 +628,7 @@ namespace MaterialSkinTemplate
             this.btnOneStopVerify.Depth = 0;
             this.btnOneStopVerify.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOneStopVerify.HighEmphasis = true;
-            this.btnOneStopVerify.Icon = ((System.Drawing.Image)(resources.GetObject("btnOneStopVerify.Icon")));
+            this.btnOneStopVerify.Icon = null;
             this.btnOneStopVerify.Location = new System.Drawing.Point(9, 256);
             this.btnOneStopVerify.Margin = new System.Windows.Forms.Padding(6, 9, 6, 9);
             this.btnOneStopVerify.MouseState = MaterialSkin.MouseState.HOVER;
@@ -1111,7 +1111,7 @@ namespace MaterialSkinTemplate
             this.btnQuery.Density = MaterialSkin.Controls.MaterialButton.MaterialButtonDensity.Default;
             this.btnQuery.Depth = 0;
             this.btnQuery.HighEmphasis = true;
-            this.btnQuery.Icon = ((System.Drawing.Image)(resources.GetObject("btnQuery.Icon")));
+            this.btnQuery.Icon = null;
             this.btnQuery.Location = new System.Drawing.Point(1521, 9);
             this.btnQuery.Margin = new System.Windows.Forms.Padding(6, 9, 6, 9);
             this.btnQuery.MouseState = MaterialSkin.MouseState.HOVER;

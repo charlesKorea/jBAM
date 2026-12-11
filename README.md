@@ -20,6 +20,11 @@ Infrastructure/     SQLite, 로그, Util(엑셀/헬퍼)
 - MaterialSkin / Krypton: 기존 스킨 유지
 - Bunifu 의존성 제거 완료
 
+## 용량
+
+기능 대비 저장소가 커 보였던 이유는 `MainForm.resx`에 임베드된 2400px 버튼 아이콘·과대 상태 이미지·미사용 폰트 때문이다.  
+해당 리소스는 경량 대체/삭제했고, 앱 아이콘은 `Resources/app.ico` 만 유지한다.
+
 ## 라이선스 (JLic)
 
 jsearchmk 와 동일하게 `JLic.Core` 로 `Lic\jlab.lic` 를 검증한다.
