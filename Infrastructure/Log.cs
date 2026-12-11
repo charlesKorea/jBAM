@@ -1,10 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Data;
 using System.IO;
-using System.Threading.Tasks;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace MaterialSkinTemplate
@@ -21,10 +17,10 @@ namespace MaterialSkinTemplate
 
     public enum LOG_TYPE
     {
-        GENERAL, //일반적인 로그
-        ISSUE,  //이슈에 대한 로그
-        SYSTEM,  //시스템적인 에러 로그
-        TEMP    //임시 개발자 확인 로그
+        GENERAL,
+        ISSUE,
+        SYSTEM,
+        TEMP
     }
 
     public class LogClass
@@ -39,57 +35,82 @@ namespace MaterialSkinTemplate
         public LogClass()
         {
             set.LogPath = Application.StartupPath;
-
-            m_strfilename = m_strCheckFolder + "//" + DateTime.Now.ToString("yyyyMMdd") + ".log";
+            InitPathAndCleanup();
         }
 
         public LogClass(string path)
         {
             set.LogPath = path;
-
-            m_strfilename = m_strCheckFolder + "//" + DateTime.Now.ToString("yyyyMMdd") + ".log";
+            InitPathAndCleanup();
         }
 
         public LogClass(LogSet s)
         {
-            set.LogPath = s.LogPath;
+            set = s;
+            if (string.IsNullOrEmpty(set.LogPath))
+                set.LogPath = Application.StartupPath;
+            InitPathAndCleanup();
+        }
 
+        private void InitPathAndCleanup()
+        {
             try
             {
                 m_strCheckFolder = set.LogPath;
-                if (!System.IO.Directory.Exists(m_strCheckFolder))
-                    System.IO.Directory.CreateDirectory(m_strCheckFolder);
+                if (!Directory.Exists(m_strCheckFolder))
+                    Directory.CreateDirectory(m_strCheckFolder);
 
-                m_strfilename = m_strCheckFolder + "//" + DateTime.Now.ToString("yyyyMMdd") + ".log";
+                m_strfilename = Path.Combine(m_strCheckFolder, DateTime.Now.ToString("yyyyMMdd") + ".log");
 
-                string[] logfiles = Directory.GetFiles(set.LogPath, "*.*").Where(file => file.ToLower().EndsWith("log")).ToArray();
-
-                //deleteOldLogFiles(set.LogPath, DateTime.Now.AddDays(-7).ToString("yyyyMMdd"));
+                // 실행 시 7일 이상 지난 로그 일괄 삭제
+                DeleteOldLogFiles(m_strCheckFolder, TimeSpan.FromDays(7));
             }
             catch
             {
-                ;
-            }            
+            }
         }
 
-        private void deleteOldLogFiles(string dirPath, string strDate)
+        /// <summary>
+        /// retention 보다 오래된 *.log 파일을 삭제한다.
+        /// </summary>
+        public static void DeleteOldLogFiles(string dirPath, TimeSpan retention)
         {
-            DirectoryInfo dirInfo = new DirectoryInfo(dirPath);
+            if (string.IsNullOrWhiteSpace(dirPath) || !Directory.Exists(dirPath))
+                return;
 
-            DateTime fileCreatedTime;
-            DateTime cmpTime = DateTime.ParseExact(strDate, "yyyyMMdd", null);
-            foreach (FileInfo file in dirInfo.GetFiles().Where(file => file.Name.Contains("log")))
+            DateTime cutoff = DateTime.Now.Subtract(retention);
+            foreach (string path in Directory.GetFiles(dirPath, "*.log"))
             {
-                fileCreatedTime = file.CreationTime;
+                try
+                {
+                    var info = new FileInfo(path);
+                    DateTime stamp = info.LastWriteTime;
+                    // 파일명이 yyyyMMdd.log 이면 그 날짜도 사용
+                    string name = Path.GetFileNameWithoutExtension(info.Name);
+                    DateTime named;
+                    if (name.Length >= 8 && DateTime.TryParseExact(
+                            name.Substring(0, 8),
+                            "yyyyMMdd",
+                            null,
+                            System.Globalization.DateTimeStyles.None,
+                            out named))
+                    {
+                        if (named < stamp)
+                            stamp = named;
+                    }
 
-                if (DateTime.Compare(fileCreatedTime, cmpTime) > 0)
-                    File.Delete(file.FullName);
+                    if (stamp < cutoff)
+                        File.Delete(path);
+                }
+                catch
+                {
+                }
             }
         }
 
         public void SetWriteFlag(bool flag)
         {
-            set.fWriteOn = flag;   
+            set.fWriteOn = flag;
         }
 
         public int GetTargerID()
@@ -97,44 +118,18 @@ namespace MaterialSkinTemplate
             return set.nTargetID;
         }
 
-        private bool IsWriteON(LOG_TYPE type)
-        {
-            if (set.fWriteOn)
-            {
-                if (type == LOG_TYPE.GENERAL && set.fWriteGeneral)
-                {
-                    return true;
-                }
-                else if (type == LOG_TYPE.ISSUE && set.fWriteIssue)
-                {
-                    return true;
-                }
-                else if (type == LOG_TYPE.SYSTEM)
-                {
-                    return true;
-                }
-                else if (type == LOG_TYPE.TEMP)
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
         public bool WriteLog(string strMsg)
         {
             try
-            {                
-                //if (IsWriteON(t) == true)
+            {
+                if (string.IsNullOrEmpty(m_strfilename))
+                    InitPathAndCleanup();
+
+                using (FileWriter = new StreamWriter(m_strfilename, true))
                 {
-                    FileWriter = new System.IO.StreamWriter(m_strfilename, true);
-
-                    FileWriter.Write(DateTime.Now.ToString("yyyy-MM-dd hh:mm:ss") + ": " + strMsg + "\r\n");
-
+                    FileWriter.Write(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + ": " + strMsg + "\r\n");
                     FileWriter.Flush();
-                    FileWriter.Close();
-                }               
+                }
             }
             catch
             {
