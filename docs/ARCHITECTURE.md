@@ -36,3 +36,14 @@
 | 파일 | `Lic\jlab.lic` (출력 폴더로 복사) |
 | API | `LicenseApi.Verify("BAM", path)` |
 | 그룹 | Admin, SDS, SCS |
+
+## 리소스 용량
+
+저장소가 무거웠던 주원인은 기능 코드가 아니라 `MainForm.resx` 에 임베드된 과대 이미지였다.
+
+| 이전 | 조치 |
+|------|------|
+| `btnQuery` / `btnOneStopVerify` 아이콘 2400×2400 (~2.5MB×2) | 제거 (텍스트 버튼) |
+| 상태 원 1658×1658 | 32×32 생성 이미지로 교체 |
+| 미사용 `YeZiGongChangAoYeHei-2.ttf` (~1.8MB) | 삭제 |
+| 중복 로고 ico/png | `Resources/app.ico`·`app.png` 하나로 통일 |

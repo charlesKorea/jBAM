@@ -34,7 +34,7 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>1000014569-removebg-preview.ico</ApplicationIcon>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="JLic.Core">
@@ -108,20 +108,17 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <None Include="Resources\YeZiGongChangAoYeHei-2.ttf" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="1000014569-removebg-preview.ico" />
-    <Content Include="JLogo.ico" />
+    <Content Include="Resources\app.ico" />
+    <Content Include="Resources\app.png" />
     <Content Include="Lic\jlab.lic">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <None Include="lib\JLic.Core\README.md" />
-    <None Include="Resources\1000014569-removebg-preview%281%29.png" />
-    <None Include="Resources\1000014569-removebg-preview.ico" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Costura.Fody">
