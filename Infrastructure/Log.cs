@@ -27,7 +27,7 @@ namespace MaterialSkinTemplate
         TEMP    //임시 개발자 확인 로그
     }
 
-    class LogClass
+    public class LogClass
     {
         string m_strCheckFolder = "";
         string m_strfilename = "";

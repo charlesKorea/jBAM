@@ -84,18 +84,18 @@ namespace MaterialSkinTemplate
             this.rgConvertedFiles = new JBAM.UI.Controls.MetroRadialGauge();
             this.rgActualApplied = new JBAM.UI.Controls.MetroRadialGauge();
             this.rgActualChanged = new JBAM.UI.Controls.MetroRadialGauge();
-            this.ddPjt = new Krypton.Toolkit.KryptonComboBox();
+            this.ddPjt = new MetroFramework.Controls.MetroComboBox();
             this.rgConvertedCost = new JBAM.UI.Controls.MetroRadialGauge();
             this.rgConvertedCount = new JBAM.UI.Controls.MetroRadialGauge();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.panel5 = new System.Windows.Forms.Panel();
             this.dgvQueryResult = new JBAM.UI.Controls.FastMetroGrid();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.dtDate = new Krypton.Toolkit.KryptonDateTimePicker();
+            this.dtDate = new MetroFramework.Controls.MetroDateTime();
             this.btnClear = new System.Windows.Forms.PictureBox();
             this.btnDownloadQueryResult = new MetroFramework.Controls.MetroButton();
-            this.ddState = new Krypton.Toolkit.KryptonComboBox();
-            this.ddQueryPjt = new Krypton.Toolkit.KryptonComboBox();
+            this.ddState = new MetroFramework.Controls.MetroComboBox();
+            this.ddQueryPjt = new MetroFramework.Controls.MetroComboBox();
             this.btnQuery = new MaterialSkin.Controls.MaterialButton();
             this.materialLabel12 = new MaterialSkin.Controls.MaterialLabel();
             this.materialLabel13 = new MaterialSkin.Controls.MaterialLabel();
@@ -129,7 +129,7 @@ namespace MaterialSkinTemplate
             this.lbFileQueryGuide = new System.Windows.Forms.Label();
             this.btnDownFileQuery = new MetroFramework.Controls.MetroButton();
             this.materialLabel16 = new MaterialSkin.Controls.MaterialLabel();
-            this.ddFileQueryLine = new Krypton.Toolkit.KryptonComboBox();
+            this.ddFileQueryLine = new MetroFramework.Controls.MetroComboBox();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
@@ -886,13 +886,14 @@ namespace MaterialSkinTemplate
             // ddPjt
             // 
             this.ddPjt.DropDownWidth = 132;
-            this.ddPjt.InputControlStyle = Krypton.Toolkit.InputControlStyle.PanelClient;
             this.ddPjt.IntegralHeight = false;
             this.ddPjt.Location = new System.Drawing.Point(34, 27);
             this.ddPjt.Margin = new System.Windows.Forms.Padding(4);
             this.ddPjt.Name = "ddPjt";
+            this.ddPjt.Style = MetroFramework.MetroColorStyle.Teal;
+            this.ddPjt.Theme = MetroFramework.MetroThemeStyle.Light;
+            this.ddPjt.UseSelectable = true;
             this.ddPjt.Size = new System.Drawing.Size(189, 29);
-            this.ddPjt.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.ddPjt.TabIndex = 1;
             this.ddPjt.SelectedIndexChanged += new System.EventHandler(this.ddPjt_SelectedIndexChanged);
             // 
@@ -1038,13 +1039,11 @@ namespace MaterialSkinTemplate
             this.dtDate.Location = new System.Drawing.Point(1346, 64);
             this.dtDate.Margin = new System.Windows.Forms.Padding(4);
             this.dtDate.Name = "dtDate";
-            this.dtDate.PaletteMode = Krypton.Toolkit.PaletteMode.Microsoft365DarkGray;
+            this.dtDate.Style = MetroFramework.MetroColorStyle.Teal;
+            this.dtDate.Theme = MetroFramework.MetroThemeStyle.Light;
+            this.dtDate.UseSelectable = true;
+            this.dtDate.Font = new System.Drawing.Font("Microsoft YaHei UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.dtDate.Size = new System.Drawing.Size(146, 34);
-            this.dtDate.StateCommon.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.dtDate.StateCommon.Border.Rounding = 2F;
-            this.dtDate.StateCommon.Content.Font = new System.Drawing.Font("Microsoft YaHei UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.dtDate.TabIndex = 9;
             // 
             // btnClear
@@ -1075,33 +1074,27 @@ namespace MaterialSkinTemplate
             // ddState
             // 
             this.ddState.DropDownWidth = 132;
-            this.ddState.InputControlStyle = Krypton.Toolkit.InputControlStyle.PanelClient;
             this.ddState.IntegralHeight = false;
             this.ddState.Location = new System.Drawing.Point(1183, 64);
             this.ddState.Margin = new System.Windows.Forms.Padding(4);
             this.ddState.Name = "ddState";
+            this.ddState.Style = MetroFramework.MetroColorStyle.Teal;
+            this.ddState.Theme = MetroFramework.MetroThemeStyle.Light;
+            this.ddState.UseSelectable = true;
             this.ddState.Size = new System.Drawing.Size(120, 31);
-            this.ddState.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.ddState.StateCommon.ComboBox.Border.Rounding = 2F;
-            this.ddState.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.ddState.TabIndex = 2;
             // 
             // ddQueryPjt
             // 
             this.ddQueryPjt.DropDownWidth = 132;
-            this.ddQueryPjt.InputControlStyle = Krypton.Toolkit.InputControlStyle.PanelClient;
             this.ddQueryPjt.IntegralHeight = false;
             this.ddQueryPjt.Location = new System.Drawing.Point(26, 64);
             this.ddQueryPjt.Margin = new System.Windows.Forms.Padding(4);
             this.ddQueryPjt.Name = "ddQueryPjt";
+            this.ddQueryPjt.Style = MetroFramework.MetroColorStyle.Teal;
+            this.ddQueryPjt.Theme = MetroFramework.MetroThemeStyle.Light;
+            this.ddQueryPjt.UseSelectable = true;
             this.ddQueryPjt.Size = new System.Drawing.Size(120, 31);
-            this.ddQueryPjt.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.ddQueryPjt.StateCommon.ComboBox.Border.Rounding = 2F;
-            this.ddQueryPjt.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.ddQueryPjt.TabIndex = 2;
             // 
             // btnQuery
@@ -1651,17 +1644,14 @@ namespace MaterialSkinTemplate
             // ddFileQueryLine
             // 
             this.ddFileQueryLine.DropDownWidth = 132;
-            this.ddFileQueryLine.InputControlStyle = Krypton.Toolkit.InputControlStyle.PanelClient;
             this.ddFileQueryLine.IntegralHeight = false;
             this.ddFileQueryLine.Location = new System.Drawing.Point(59, 46);
             this.ddFileQueryLine.Margin = new System.Windows.Forms.Padding(4);
             this.ddFileQueryLine.Name = "ddFileQueryLine";
+            this.ddFileQueryLine.Style = MetroFramework.MetroColorStyle.Teal;
+            this.ddFileQueryLine.Theme = MetroFramework.MetroThemeStyle.Light;
+            this.ddFileQueryLine.UseSelectable = true;
             this.ddFileQueryLine.Size = new System.Drawing.Size(120, 31);
-            this.ddFileQueryLine.StateCommon.ComboBox.Border.DrawBorders = ((Krypton.Toolkit.PaletteDrawBorders)((((Krypton.Toolkit.PaletteDrawBorders.Top | Krypton.Toolkit.PaletteDrawBorders.Bottom) 
-            | Krypton.Toolkit.PaletteDrawBorders.Left) 
-            | Krypton.Toolkit.PaletteDrawBorders.Right)));
-            this.ddFileQueryLine.StateCommon.ComboBox.Border.Rounding = 2F;
-            this.ddFileQueryLine.StateCommon.ComboBox.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Near;
             this.ddFileQueryLine.TabIndex = 3;
             this.ddFileQueryLine.SelectedIndexChanged += new System.EventHandler(this.ddFileQueryLine_SelectedIndexChanged);
             // 
@@ -1849,7 +1839,7 @@ namespace MaterialSkinTemplate
         private MaterialSkin.Controls.MaterialLabel materialLabel5;
         private MetroFramework.Controls.MetroButton btnDownResult;
         private MetroFramework.Controls.MetroButton btnDownNG;
-        private Krypton.Toolkit.KryptonComboBox ddPjt;
+        private MetroFramework.Controls.MetroComboBox ddPjt;
         private System.Windows.Forms.Label lbActualChanged;
         private JBAM.UI.Controls.MetroRadialGauge rgActualChanged;
         private MaterialSkin.Controls.MaterialCard materialCard2;
@@ -1862,7 +1852,7 @@ namespace MaterialSkinTemplate
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label5;
-        private Krypton.Toolkit.KryptonComboBox ddQueryPjt;
+        private MetroFramework.Controls.MetroComboBox ddQueryPjt;
         private JBAM.UI.Controls.FastMetroGrid dgvQueryResult;
         private MaterialSkin.Controls.MaterialLabel materialLabel8;
         private MaterialSkin.Controls.MaterialTextBox tbFileKey;
@@ -1875,12 +1865,12 @@ namespace MaterialSkinTemplate
         private System.Windows.Forms.Label lbGreeting;
         private System.Windows.Forms.PictureBox pictureBox2;
         private MaterialSkin.Controls.MaterialLabel materialLabel11;
-        private Krypton.Toolkit.KryptonComboBox ddState;
+        private MetroFramework.Controls.MetroComboBox ddState;
         private MaterialSkin.Controls.MaterialLabel materialLabel10;
         private MaterialSkin.Controls.MaterialTextBox tbRevitID;
         private System.Windows.Forms.PictureBox btnClear;
         private MaterialSkin.Controls.MaterialLabel materialLabel12;
-        private Krypton.Toolkit.KryptonDateTimePicker dtDate;
+        private MetroFramework.Controls.MetroDateTime dtDate;
         private MaterialSkin.Controls.MaterialLabel materialLabel13;
         private MaterialSkin.Controls.MaterialCard materialCard3;
         private System.Windows.Forms.PictureBox pictureBox3;
@@ -1898,7 +1888,7 @@ namespace MaterialSkinTemplate
         private MaterialSkin.Controls.MaterialCard materialCard5;
         private JBAM.UI.Controls.FastMetroGrid dgvFileQuery;
         private MaterialSkin.Controls.MaterialLabel materialLabel16;
-        private Krypton.Toolkit.KryptonComboBox ddFileQueryLine;
+        private MetroFramework.Controls.MetroComboBox ddFileQueryLine;
         private MetroFramework.Controls.MetroButton btnDownFileQuery;
         private System.Windows.Forms.Label lbFileQueryGuide;
         private MaterialSkin.Controls.MaterialCard materialCard6;
