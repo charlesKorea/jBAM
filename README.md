@@ -27,6 +27,9 @@ Infrastructure/     SQLite, 로그, Util(엑셀/헬퍼)
 
 ## 라이선스 (JLic)
 
+상세(Excel 샘플·권한): [`docs/LICENSE.ko.md`](docs/LICENSE.ko.md)
+
+
 jsearchmk 와 동일하게 `JLic.Core` 로 `Lic\jlab.lic` 를 검증한다.
 
 - 앱 코드: `BAM`
