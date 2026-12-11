@@ -1987,7 +1987,7 @@ namespace MaterialSkinTemplate
             actualChanged = Math.Ceiling((double)(sumOfTotalChanged / sumOfTotalCount));
         }
 
-        private void DrawDropDownList(Krypton.Toolkit.KryptonComboBox box)
+        private void DrawDropDownList(MetroFramework.Controls.MetroComboBox box)
         {
             box.Items.Clear();
 

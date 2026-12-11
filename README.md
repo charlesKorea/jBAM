@@ -16,9 +16,9 @@ Infrastructure/     SQLite, 로그, Util(엑셀/헬퍼)
 
 ## UI 스택
 
-- **MetroFramework** (`MetroModernUI`): 버튼·그리드·방사형 게이지 대체
-- MaterialSkin / Krypton: 기존 스킨 유지
-- Bunifu 의존성 제거 완료
+- **MetroFramework** (`MetroModernUI`): 버튼·그리드·콤보·날짜·게이지
+- MaterialSkin: 폼/카드 스킨
+- Bunifu / Krypton 의존성 제거 완료
 
 ## 용량
 

@@ -4,7 +4,7 @@
 
 | Layer | Path | Responsibility |
 |-------|------|----------------|
-| UI | `UI/Forms`, `UI/Controls` | WinForms 이벤트, 스킨, Metro 컨트롤 |
+| UI | `UI/Forms`, `UI/Controls` | WinForms 이벤트, MaterialSkin + Metro 컨트롤 (Krypton 제거) |
 | Services | `Services/` | 검증, 차트 집계, FRM 연결, SQLite 결과 저장 |
 | Models | `Models/` | FRM BIM 그룹 등 DTO |
 | Core | `Core/` | `Define` 상수·도메인 타입 |
