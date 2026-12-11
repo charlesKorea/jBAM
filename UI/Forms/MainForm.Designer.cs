@@ -84,18 +84,18 @@ namespace MaterialSkinTemplate
             this.rgConvertedFiles = new JBAM.UI.Controls.MetroRadialGauge();
             this.rgActualApplied = new JBAM.UI.Controls.MetroRadialGauge();
             this.rgActualChanged = new JBAM.UI.Controls.MetroRadialGauge();
-            this.ddPjt = new MetroFramework.Controls.MetroComboBox();
+            this.ddPjt = new System.Windows.Forms.ComboBox();
             this.rgConvertedCost = new JBAM.UI.Controls.MetroRadialGauge();
             this.rgConvertedCount = new JBAM.UI.Controls.MetroRadialGauge();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.panel5 = new System.Windows.Forms.Panel();
             this.dgvQueryResult = new JBAM.UI.Controls.FastMetroGrid();
             this.panel4 = new System.Windows.Forms.Panel();
-            this.dtDate = new MetroFramework.Controls.MetroDateTime();
+            this.dtDate = new System.Windows.Forms.DateTimePicker();
             this.btnClear = new System.Windows.Forms.PictureBox();
             this.btnDownloadQueryResult = new MetroFramework.Controls.MetroButton();
-            this.ddState = new MetroFramework.Controls.MetroComboBox();
-            this.ddQueryPjt = new MetroFramework.Controls.MetroComboBox();
+            this.ddState = new System.Windows.Forms.ComboBox();
+            this.ddQueryPjt = new System.Windows.Forms.ComboBox();
             this.btnQuery = new MaterialSkin.Controls.MaterialButton();
             this.materialLabel12 = new MaterialSkin.Controls.MaterialLabel();
             this.materialLabel13 = new MaterialSkin.Controls.MaterialLabel();
@@ -129,7 +129,7 @@ namespace MaterialSkinTemplate
             this.lbFileQueryGuide = new System.Windows.Forms.Label();
             this.btnDownFileQuery = new MetroFramework.Controls.MetroButton();
             this.materialLabel16 = new MaterialSkin.Controls.MaterialLabel();
-            this.ddFileQueryLine = new MetroFramework.Controls.MetroComboBox();
+            this.ddFileQueryLine = new System.Windows.Forms.ComboBox();
             this.panel2 = new System.Windows.Forms.Panel();
             this.panel3 = new System.Windows.Forms.Panel();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
@@ -890,9 +890,7 @@ namespace MaterialSkinTemplate
             this.ddPjt.Location = new System.Drawing.Point(34, 27);
             this.ddPjt.Margin = new System.Windows.Forms.Padding(4);
             this.ddPjt.Name = "ddPjt";
-            this.ddPjt.Style = MetroFramework.MetroColorStyle.Teal;
-            this.ddPjt.Theme = MetroFramework.MetroThemeStyle.Light;
-            this.ddPjt.UseSelectable = true;
+            this.ddPjt.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ddPjt.Size = new System.Drawing.Size(189, 29);
             this.ddPjt.TabIndex = 1;
             this.ddPjt.SelectedIndexChanged += new System.EventHandler(this.ddPjt_SelectedIndexChanged);
@@ -1039,9 +1037,6 @@ namespace MaterialSkinTemplate
             this.dtDate.Location = new System.Drawing.Point(1346, 64);
             this.dtDate.Margin = new System.Windows.Forms.Padding(4);
             this.dtDate.Name = "dtDate";
-            this.dtDate.Style = MetroFramework.MetroColorStyle.Teal;
-            this.dtDate.Theme = MetroFramework.MetroThemeStyle.Light;
-            this.dtDate.UseSelectable = true;
             this.dtDate.Font = new System.Drawing.Font("Microsoft YaHei UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(134)));
             this.dtDate.Size = new System.Drawing.Size(146, 34);
             this.dtDate.TabIndex = 9;
@@ -1078,9 +1073,7 @@ namespace MaterialSkinTemplate
             this.ddState.Location = new System.Drawing.Point(1183, 64);
             this.ddState.Margin = new System.Windows.Forms.Padding(4);
             this.ddState.Name = "ddState";
-            this.ddState.Style = MetroFramework.MetroColorStyle.Teal;
-            this.ddState.Theme = MetroFramework.MetroThemeStyle.Light;
-            this.ddState.UseSelectable = true;
+            this.ddState.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ddState.Size = new System.Drawing.Size(120, 31);
             this.ddState.TabIndex = 2;
             // 
@@ -1091,9 +1084,7 @@ namespace MaterialSkinTemplate
             this.ddQueryPjt.Location = new System.Drawing.Point(26, 64);
             this.ddQueryPjt.Margin = new System.Windows.Forms.Padding(4);
             this.ddQueryPjt.Name = "ddQueryPjt";
-            this.ddQueryPjt.Style = MetroFramework.MetroColorStyle.Teal;
-            this.ddQueryPjt.Theme = MetroFramework.MetroThemeStyle.Light;
-            this.ddQueryPjt.UseSelectable = true;
+            this.ddQueryPjt.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ddQueryPjt.Size = new System.Drawing.Size(120, 31);
             this.ddQueryPjt.TabIndex = 2;
             // 
@@ -1648,9 +1639,7 @@ namespace MaterialSkinTemplate
             this.ddFileQueryLine.Location = new System.Drawing.Point(59, 46);
             this.ddFileQueryLine.Margin = new System.Windows.Forms.Padding(4);
             this.ddFileQueryLine.Name = "ddFileQueryLine";
-            this.ddFileQueryLine.Style = MetroFramework.MetroColorStyle.Teal;
-            this.ddFileQueryLine.Theme = MetroFramework.MetroThemeStyle.Light;
-            this.ddFileQueryLine.UseSelectable = true;
+            this.ddFileQueryLine.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ddFileQueryLine.Size = new System.Drawing.Size(120, 31);
             this.ddFileQueryLine.TabIndex = 3;
             this.ddFileQueryLine.SelectedIndexChanged += new System.EventHandler(this.ddFileQueryLine_SelectedIndexChanged);
@@ -1839,7 +1828,7 @@ namespace MaterialSkinTemplate
         private MaterialSkin.Controls.MaterialLabel materialLabel5;
         private MetroFramework.Controls.MetroButton btnDownResult;
         private MetroFramework.Controls.MetroButton btnDownNG;
-        private MetroFramework.Controls.MetroComboBox ddPjt;
+        private System.Windows.Forms.ComboBox ddPjt;
         private System.Windows.Forms.Label lbActualChanged;
         private JBAM.UI.Controls.MetroRadialGauge rgActualChanged;
         private MaterialSkin.Controls.MaterialCard materialCard2;
@@ -1852,7 +1841,7 @@ namespace MaterialSkinTemplate
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label5;
-        private MetroFramework.Controls.MetroComboBox ddQueryPjt;
+        private System.Windows.Forms.ComboBox ddQueryPjt;
         private JBAM.UI.Controls.FastMetroGrid dgvQueryResult;
         private MaterialSkin.Controls.MaterialLabel materialLabel8;
         private MaterialSkin.Controls.MaterialTextBox tbFileKey;
@@ -1865,12 +1854,12 @@ namespace MaterialSkinTemplate
         private System.Windows.Forms.Label lbGreeting;
         private System.Windows.Forms.PictureBox pictureBox2;
         private MaterialSkin.Controls.MaterialLabel materialLabel11;
-        private MetroFramework.Controls.MetroComboBox ddState;
+        private System.Windows.Forms.ComboBox ddState;
         private MaterialSkin.Controls.MaterialLabel materialLabel10;
         private MaterialSkin.Controls.MaterialTextBox tbRevitID;
         private System.Windows.Forms.PictureBox btnClear;
         private MaterialSkin.Controls.MaterialLabel materialLabel12;
-        private MetroFramework.Controls.MetroDateTime dtDate;
+        private System.Windows.Forms.DateTimePicker dtDate;
         private MaterialSkin.Controls.MaterialLabel materialLabel13;
         private MaterialSkin.Controls.MaterialCard materialCard3;
         private System.Windows.Forms.PictureBox pictureBox3;
@@ -1888,7 +1877,7 @@ namespace MaterialSkinTemplate
         private MaterialSkin.Controls.MaterialCard materialCard5;
         private JBAM.UI.Controls.FastMetroGrid dgvFileQuery;
         private MaterialSkin.Controls.MaterialLabel materialLabel16;
-        private MetroFramework.Controls.MetroComboBox ddFileQueryLine;
+        private System.Windows.Forms.ComboBox ddFileQueryLine;
         private MetroFramework.Controls.MetroButton btnDownFileQuery;
         private System.Windows.Forms.Label lbFileQueryGuide;
         private MaterialSkin.Controls.MaterialCard materialCard6;

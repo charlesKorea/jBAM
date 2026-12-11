@@ -20,6 +20,12 @@ Infrastructure/     SQLite, 로그, Util(엑셀/헬퍼)
 - MaterialSkin: 폼/카드 스킨
 - Bunifu / Krypton 의존성 제거 완료
 
+## 기동
+
+- 라이선스 OK 이후 `InitializeComponent` 실패는 `Log\yyyyMMdd.log` / `Log\startup_error.log` 에 남는다.
+- 실행 시 `Log` 폴더에서 **7일 이상** 된 `*.log` 를 삭제한다.
+- 콤보/날짜는 MaterialForm 호환을 위해 표준 WinForms 컨트롤을 쓴다(Metro 버튼·그리드·게이지는 유지).
+
 ## 용량
 
 기능 대비 저장소가 커 보였던 이유는 `MainForm.resx`에 임베드된 2400px 버튼 아이콘·과대 상태 이미지·미사용 폰트 때문이다.  

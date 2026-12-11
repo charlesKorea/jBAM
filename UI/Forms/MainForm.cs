@@ -35,7 +35,7 @@ namespace MaterialSkinTemplate
     public partial class MainForm : MaterialForm
     {
         //전역변수 선인
-        readonly MaterialSkinManager materialSkinManager;
+        private MaterialSkinManager materialSkinManager;
 
         private Util util = new Util();
         private LogClass log;
@@ -60,70 +60,102 @@ namespace MaterialSkinTemplate
         private ResultRepository _resultRepository;
         private readonly ChartService _chartService = new ChartService();
 
+        /// <summary>라이선스·InitializeComponent 성공 시에만 true. false 면 Program 이 Run 하지 않는다.</summary>
+        public bool IsStartupReady { get; private set; }
+
         public MainForm()
         {
+            // 라이선스 OK 이후 Init 실패를 남기기 위해 UI 초기화 전에 로그를 연다.
+            LogSet set = new LogSet();
+            set.fWriteOn = true;
+            set.fWriteTemp = true;
+            set.LogPath = Application.StartupPath + "\\Log\\";
+            log = new LogClass(set);
+            log.WriteLog("[Startup] MainForm ctor begin");
+
             // 만료일·MAC·BAM 앱·그룹은 JLic.Core 가 jlab.lic 에서 검증한다.
             if (!util.GetLicenseVerifiedUser(null, out lic))
             {
                 string detail = string.IsNullOrEmpty(util.LastLicenseError)
                     ? "Not Valid License! Please contact comi.jang@samsung.com"
                     : util.LastLicenseError;
+                log.WriteLog("[Startup] license failed: " + detail);
                 util.PopUp_Error(detail);
+                IsStartupReady = false;
                 return;
             }
 
-            InitializeComponent();
+            log.WriteLog("[Startup] license ok user=" + lic.UserName + " group=" + lic.AuthorizedGroup);
 
-            //Mateial Skin 설정
-            materialSkinManager = MaterialSkinManager.Instance;
-            materialSkinManager.EnforceBackcolorOnAllComponents = false;
-            materialSkinManager.AddFormToManage(this);
-            materialSkinManager.Theme = MaterialSkinManager.Themes.DARK; //모든 컨트롤의 배경 정의
-            materialSkinManager.ColorScheme = new ColorScheme(Primary.Teal500, //타이틀 및 주요 컨트롤의 배경색
-                Primary.Indigo400, //제일 헤더 바
-                Primary.Indigo500, //?
-                Accent.Pink200, //체크박스 컨트롤의 강조 색상
-                TextShade.WHITE); //PPT 내 텍스트 음영처리
+            try
+            {
+                log.WriteLog("[Startup] InitializeComponent begin");
+                InitializeComponent();
+                log.WriteLog("[Startup] InitializeComponent ok");
+            }
+            catch (Exception ex)
+            {
+                log.WriteLog("[Startup] InitializeComponent FAILED: " + ex);
+                util.PopUp_Error("화면 초기화 실패 (WinForms/컨트롤):\n" + ex.Message + "\n\nLog 폴더를 확인하세요.");
+                IsStartupReady = false;
+                return;
+            }
 
-            //로그 정보
-            LogSet set = new LogSet();
-            set.fWriteOn = true;
-            set.fWriteTemp = true;
-            set.LogPath = Application.StartupPath + "\\Log\\";
-            log = new LogClass(set);
+            try
+            {
+                //Mateial Skin 설정
+                materialSkinManager = MaterialSkinManager.Instance;
+                materialSkinManager.EnforceBackcolorOnAllComponents = false;
+                materialSkinManager.AddFormToManage(this);
+                materialSkinManager.Theme = MaterialSkinManager.Themes.DARK;
+                materialSkinManager.ColorScheme = new ColorScheme(Primary.Teal500,
+                    Primary.Indigo400,
+                    Primary.Indigo500,
+                    Accent.Pink200,
+                    TextShade.WHITE);
+                log.WriteLog("[Startup] MaterialSkin ok");
 
-            _frmLinkService = new FrmLinkService(util, log);
-            _verificationService = new VerificationService(
-                IsMatched,
-                IsMatchedLN,
-                util.IsStringContains,
-                msg => log.WriteLog(msg),
-                util.PopUp_Error);
-            _resultRepository = new ResultRepository(
-                sQLite,
-                util,
-                msg => log.WriteLog(msg),
-                util.PopUp_Error);
+                _frmLinkService = new FrmLinkService(util, log);
+                _verificationService = new VerificationService(
+                    IsMatched,
+                    IsMatchedLN,
+                    util.IsStringContains,
+                    msg => log.WriteLog(msg),
+                    util.PopUp_Error);
+                _resultRepository = new ResultRepository(
+                    sQLite,
+                    util,
+                    msg => log.WriteLog(msg),
+                    util.PopUp_Error);
 
-            // Metro grid font
-            dgvResult.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Regular);
-            dgvResult.DefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Regular);
+                // Metro grid font
+                dgvResult.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Regular);
+                dgvResult.DefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Regular);
 
-            lbBuild.Text = $"Build Version {DateTime.Now.ToShortDateString()} jLabs Samsung SDS 2025";
+                lbBuild.Text = $"Build Version {DateTime.Now.ToShortDateString()} jLabs Samsung SDS 2025";
 
-            DateTime current = DateTime.Now;
+                DateTime current = DateTime.Now;
+                var greeting = "你好";
+                if (current.Hour > 6 && current.Hour < 12) greeting = "早上好！";
+                else if (current.Hour >= 12 && current.Hour < 13) greeting = "中午好！";
+                else greeting = "下午好！";
 
-            var greeting = "你好";
-            if (current.Hour > 6 && current.Hour < 12) greeting = "早上好！";
-            else if (current.Hour >= 12 && current.Hour < 13) greeting = "中午好！";
-            else greeting = "下午好！";
+                lbGreeting.Text = $"{greeting} {lic.UserName}  님";
 
-            lbGreeting.Text = $"{greeting} {lic.UserName}  님";
+                var isFRMOn = IsLinkSuccess("WEBDB", true);
+                ControlCirclePictureVisibilities(isFRMOn);
+                radioFRMGo.Checked = isFRMOn;
+                radioExcelGo.Checked = !isFRMOn;
 
-            var isFRMOn = IsLinkSuccess("WEBDB", true);
-            ControlCirclePictureVisibilities(isFRMOn);
-            radioFRMGo.Checked = isFRMOn;
-            radioExcelGo.Checked = !isFRMOn;
+                IsStartupReady = true;
+                log.WriteLog("[Startup] MainForm ready");
+            }
+            catch (Exception ex)
+            {
+                log.WriteLog("[Startup] post-init FAILED: " + ex);
+                util.PopUp_Error("기동 후처리 실패:\n" + ex.Message);
+                IsStartupReady = false;
+            }
         }
 
         #region FRM Data Link 관련 함수
@@ -1987,7 +2019,7 @@ namespace MaterialSkinTemplate
             actualChanged = Math.Ceiling((double)(sumOfTotalChanged / sumOfTotalCount));
         }
 
-        private void DrawDropDownList(MetroFramework.Controls.MetroComboBox box)
+        private void DrawDropDownList(System.Windows.Forms.ComboBox box)
         {
             box.Items.Clear();
 
