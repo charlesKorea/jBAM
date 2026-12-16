@@ -1897,7 +1897,8 @@ namespace MaterialSkinTemplate
         }
 
         /// <summary>
-        /// CompareResult 7시트 로드. 구형(By SDS JCS) / 신형(비교결과 요약)을 자동 판별한다.
+        /// CompareResult 7시트를 연다. 첫 시트는 Result REPORT(By SDS JCS) 수량을 읽고,
+        /// 2~7시트는 1행 헤더 이름으로 확인한다. 7열 고정 검사는 하지 않는다.
         /// </summary>
         public bool LoadCompareResultWorkbook(string fullpath, int nMaxSheet, List<SheetReadData> srdlist, out string schema)
         {
@@ -1955,9 +1956,9 @@ namespace MaterialSkinTemplate
                     return false;
                 }
 
-                if (!ValidateCompareDetailSheets(srdlist, schema))
+                if (!ValidateCompareDetailSheets(srdlist, out string detailError))
                 {
-                    PopUp_Error($"Invalid Compare Result detail sheets!\n{fullpath}\nschema:{schema}");
+                    PopUp_Error($"Invalid Compare Result detail sheets!\n{detailError}\nschema:{schema}\n{fullpath}");
                     srdlist.Clear();
                     return false;
                 }
@@ -1984,158 +1985,45 @@ namespace MaterialSkinTemplate
             if (reportSrd?.obj_used_load_values == null)
                 return string.Empty;
 
-            string sheetName = reportSrd.strSheetName ?? string.Empty;
-            if (IsStringContains(sheetName, "비교결과") || IsStringContains(sheetName, "对比结果"))
-            {
-                // 신형 요약: B6/B7 = 객체·커넥터 (또는 构件·连接点), C~H에 수량
-                string b6 = SettingObject2String(SafeGetCell(reportSrd, 6, 2));
-                string b7 = SettingObject2String(SafeGetCell(reportSrd, 7, 2));
-                if (IsModernSummaryLabel(b6) || IsModernSummaryLabel(b7))
-                    return Define.CMP_SCHEMA_MODERN;
-            }
-
-            // 구형: A3 = By SDS JCS
-            string a3 = SettingObject2String(SafeGetCell(reportSrd, 3, 1));
-            if (IsStringContains(a3, "By SDS JCS"))
+            string schema = CompareResultColumns.DetectSchema(reportSrd.obj_used_load_values);
+            if (CompareResultColumns.LegacySchema.Equals(schema))
                 return Define.CMP_SCHEMA_LEGACY;
-
-            // 신형 마커가 시트명에 없어도 본문 라벨로 판별
-            string label6 = SettingObject2String(SafeGetCell(reportSrd, 6, 2));
-            string label7 = SettingObject2String(SafeGetCell(reportSrd, 7, 2));
-            if (IsModernSummaryLabel(label6) && IsModernSummaryLabel(label7))
+            if (CompareResultColumns.ModernSchema.Equals(schema))
                 return Define.CMP_SCHEMA_MODERN;
-
-            // 구형 Instances/Connectors 라벨 (B6/B7)
-            if (IsStringContains(label6, "Instance") && IsStringContains(label7, "Connector"))
-                return Define.CMP_SCHEMA_LEGACY;
-
-            // 타이틀 행에 BIM 비교 요약
-            for (int r = 1; r <= Math.Min(3, reportSrd.obj_used_load_values.GetLength(0)); r++)
-            {
-                for (int c = 1; c <= Math.Min(4, reportSrd.obj_used_load_values.GetLength(1)); c++)
-                {
-                    string v = SettingObject2String(SafeGetCell(reportSrd, r, c));
-                    if (IsStringContains(v, "BIM 비교 요약") || IsStringContains(v, "BIM 对比摘要"))
-                        return Define.CMP_SCHEMA_MODERN;
-                    if (IsStringContains(v, "Result REPORT"))
-                        return Define.CMP_SCHEMA_LEGACY;
-                }
-            }
-
             return string.Empty;
         }
 
-        private static bool IsModernSummaryLabel(string label)
+        private bool ValidateCompareDetailSheets(List<SheetReadData> srdlist, out string error)
         {
-            if (string.IsNullOrWhiteSpace(label)) return false;
-            return label.IndexOf("객체", StringComparison.OrdinalIgnoreCase) >= 0
-                || label.IndexOf("커넥터", StringComparison.OrdinalIgnoreCase) >= 0
-                || label.IndexOf("构件", StringComparison.OrdinalIgnoreCase) >= 0
-                || label.IndexOf("连接点", StringComparison.OrdinalIgnoreCase) >= 0;
-        }
-
-        private object SafeGetCell(SheetReadData srd, int row, int col)
-        {
-            if (srd?.obj_used_load_values == null) return null;
-            int rMax = srd.obj_used_load_values.GetLength(0);
-            int cMax = srd.obj_used_load_values.GetLength(1);
-            if (row < 1 || col < 1 || row > rMax || col > cMax) return null;
-            return srd.obj_used_load_values[row, col];
-        }
-
-        private bool ValidateCompareDetailSheets(List<SheetReadData> srdlist, string schema)
-        {
-            if (srdlist == null || srdlist.Count < 7) return false;
-
-            // 상세 시트(2~7): 헤더에 Instance Id 존재
-            for (int i = 1; i < 7; i++)
+            var grids = new List<object[,]>();
+            if (srdlist != null)
             {
-                if (!SheetHasHeaderValue(srdlist[i], Define.INSTANCE_ID))
-                {
-                    log.WriteLog($"[CompareResult] detail sheet {i + 1} missing '{Define.INSTANCE_ID}' schema={schema}");
-                    return false;
-                }
+                foreach (SheetReadData sheet in srdlist)
+                    grids.Add(sheet?.obj_used_load_values);
             }
+
+            if (!CompareResultColumns.TryValidateDetails(grids, out error))
+            {
+                log.WriteLog("[CompareResult] " + error);
+                return false;
+            }
+
             return true;
-        }
-
-        private bool SheetHasHeaderValue(SheetReadData srd, string header)
-        {
-            if (srd?.obj_used_load_values == null) return false;
-            int rMax = Math.Min(3, srd.obj_used_load_values.GetLength(0));
-            int cMax = srd.obj_used_load_values.GetLength(1);
-            for (int r = 1; r <= rMax; r++)
-            {
-                for (int c = 1; c <= cMax; c++)
-                {
-                    string v = SettingObject2String(srd.obj_used_load_values[r, c]);
-                    if (!string.IsNullOrEmpty(v) && v.Equals(header, StringComparison.OrdinalIgnoreCase))
-                        return true;
-                }
-            }
-            return false;
         }
 
         /// <summary>
         /// Compare 요약 시트에서 인스턴스/커넥터 추가·삭제·변경·기준수량을 읽는다.
+        /// 첫 시트가 Result REPORT 이면 6=이전, 7=현재, 8=추가, 9=삭제, 10=변경이다.
         /// </summary>
         public bool TryReadCompareSummaryCounts(SheetReadData reportSrd, string schema,
             out int insCount, out int conCount,
             out int addIns, out int delIns, out int modIns,
             out int addCon, out int delCon, out int modCon)
         {
-            insCount = conCount = addIns = delIns = modIns = addCon = delCon = modCon = 0;
-            if (reportSrd?.obj_used_load_values == null) return false;
-
-            NumberStyles style = NumberStyles.AllowThousands | NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign;
-            CultureInfo culture = CultureInfo.InvariantCulture;
-
-            bool ParseCell(int row, int col, out int value)
-            {
-                value = 0;
-                string s = SettingObject2String(SafeGetCell(reportSrd, row, col));
-                if (string.IsNullOrWhiteSpace(s) || s == "—" || s == "-") return false;
-                if (double.TryParse(s, style, culture, out double d))
-                {
-                    value = (int)Math.Round(d);
-                    return true;
-                }
-                return int.TryParse(s, style, culture, out value);
-            }
-
-            if (Define.CMP_SCHEMA_MODERN.Equals(schema))
-            {
-                // WritePair: C=prev D=curr E=rate F=add G=del H=mod  (row6=객체, row7=커넥터)
-                ParseCell(6, 4, out int currIns);
-                ParseCell(6, 3, out int prevIns);
-                insCount = currIns > 0 ? currIns : prevIns;
-                ParseCell(6, 6, out addIns);
-                ParseCell(6, 7, out delIns);
-                ParseCell(6, 8, out modIns);
-
-                ParseCell(7, 4, out int currCon);
-                ParseCell(7, 3, out int prevCon);
-                conCount = currCon > 0 ? currCon : prevCon;
-                ParseCell(7, 6, out addCon);
-                ParseCell(7, 7, out delCon);
-                ParseCell(7, 8, out modCon);
-                return insCount > 0 || (addIns + delIns + modIns + addCon + delCon + modCon) > 0;
-            }
-
-            // Legacy Out2ExcelCompareResult:
-            // row6/7 col: 2=label 3=prevFile 4=currFile 5=rate 6=prevCnt 7=currCnt 8=add 9=del 10=mod
-            ParseCell(6, 7, out insCount);
-            if (insCount <= 0) ParseCell(6, 6, out insCount);
-            ParseCell(6, 8, out addIns);
-            ParseCell(6, 9, out delIns);
-            ParseCell(6, 10, out modIns);
-
-            ParseCell(7, 7, out conCount);
-            if (conCount <= 0) ParseCell(7, 6, out conCount);
-            ParseCell(7, 8, out addCon);
-            ParseCell(7, 9, out delCon);
-            ParseCell(7, 10, out modCon);
-            return insCount > 0;
+            return CompareResultColumns.TryReadSummary(reportSrd?.obj_used_load_values, schema,
+                out insCount, out conCount,
+                out addIns, out delIns, out modIns,
+                out addCon, out delCon, out modCon);
         }
 
         public void Debug_StrLoadValues_SingleSRD(SheetReadData srd)
