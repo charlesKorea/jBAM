@@ -57,6 +57,7 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Core -->
+    <Compile Include="Core\CompareResultColumns.cs" />
     <Compile Include="Core\Define.cs" />
     <!-- Infrastructure -->
     <Compile Include="Infrastructure\Log.cs" />

@@ -721,136 +721,69 @@ namespace MaterialSkinTemplate
 
         #region Read Excel Data Process
 
-        private int FindCmpCol(SheetReadData srd, params string[] names)
+        private static double CmpDouble(string text)
         {
-            if (srd?.str_load_values == null || srd.validColumIndex?.ValidIndexList == null)
-                return -1;
-
-            int colCount = srd.validColumIndex.ValidIndexList.Count;
-            for (int i = 0; i < colCount; i++)
-            {
-                string header = srd.str_load_values[0, i];
-                if (string.IsNullOrEmpty(header)) continue;
-                foreach (string name in names)
-                {
-                    if (string.IsNullOrEmpty(name)) continue;
-                    if (header.Equals(name, StringComparison.OrdinalIgnoreCase))
-                        return i;
-                }
-            }
+            if (CompareResultColumns.TryParseDouble(text, out double value))
+                return value;
             return -1;
         }
 
-        private static string CmpCell(SheetReadData srd, int row, int col)
-        {
-            if (col < 0 || srd?.str_load_values == null) return string.Empty;
-            if (row < 0 || row >= srd.str_load_values.GetLength(0)) return string.Empty;
-            if (col >= srd.str_load_values.GetLength(1)) return string.Empty;
-            return srd.str_load_values[row, col] ?? string.Empty;
-        }
-
-        private List<ConnectorRawData> CmpSrd2ConList(SheetReadData srd, string[] header, string state)
+        private List<ConnectorRawData> CmpSrd2ConList(SheetReadData srd, string state)
         {
             var list = new List<ConnectorRawData>();
+            List<CompareConnectorRow> rows = CompareResultColumns.ReadConnectors(srd?.obj_used_load_values);
+            if (rows.Count == 0 && CompareResultColumns.FindExactHeader(srd?.obj_used_load_values, CompareResultColumns.InstanceId) < 0)
+                log.WriteLog("[CmpSrd2ConList] Instance Id column not found");
 
-            // 신형 Smart Lib 열이 끼어 있어도 헤더 이름으로 찾도록 CmpDetailConHeaders 사용
-            string[] readHeaders = Define.MOD.Equals(state) ? Define.CmpDetailConHeaders : header;
-
-            if (util.SetValidSheetHeaders(srd, readHeaders) &&
-                util.FindValidColumnIndex(srd) &&
-                util.CastObject2String(srd))
+            foreach (CompareConnectorRow row in rows)
             {
-                int idxId = FindCmpCol(srd, Define.INSTANCE_ID);
-                int idxName = FindCmpCol(srd, Define.INSTANCE_NAME);
-                int idxDia = FindCmpCol(srd, Define.DIAMETER);
-                int idxBdi = FindCmpCol(srd, Define.BIM_NOZ_BDI);
-                int idxInfo = FindCmpCol(srd, Define.BIM_NOZ_INFO);
-
-                if (idxId < 0)
+                if (Define.MOD.Equals(state))
                 {
-                    log.WriteLog("[CmpSrd2ConList] Instance Id column not found");
-                    return list;
+                    list.Add(new ConnectorRawData(row.Id, row.Name, state,
+                        util.Convert5DMM2Int(row.Diameter),
+                        row.Bdi,
+                        row.Information,
+                        row.Changed));
                 }
-
-                int maxRow = srd.nValidMaxRow > 1 ? srd.nValidMaxRow : srd.str_load_values.GetLength(0);
-                for (int i = 1; i < maxRow; i++)
+                else
                 {
-                    if (!long.TryParse(CmpCell(srd, i, idxId), out long id) || id <= 0)
-                        continue;
-
-                    if (Define.MOD.Equals(state))
-                    {
-                        list.Add(new ConnectorRawData(id, CmpCell(srd, i, idxName), state,
-                            util.Convert5DMM2Int(CmpCell(srd, i, idxDia)),
-                            CmpCell(srd, i, idxBdi),
-                            CmpCell(srd, i, idxInfo)));
-                    }
-                    else
-                    {
-                        list.Add(new ConnectorRawData(id, CmpCell(srd, i, idxName), state));
-                    }
+                    list.Add(new ConnectorRawData(row.Id, row.Name, state));
                 }
             }
 
             return list;
         }
 
-        private List<InstanceRawData> CmpSrd2InsList(SheetReadData srd, string[] header, string state)
+        private List<InstanceRawData> CmpSrd2InsList(SheetReadData srd, string state)
         {
             var list = new List<InstanceRawData>();
+            List<CompareInstanceRow> rows = CompareResultColumns.ReadInstances(srd?.obj_used_load_values);
+            if (rows.Count == 0 && CompareResultColumns.FindExactHeader(srd?.obj_used_load_values, CompareResultColumns.InstanceId) < 0)
+                log.WriteLog("[CmpSrd2InsList] Instance Id column not found");
 
-            // 신형 시트는 Outfit이 XYZ보다 앞에 올 수 있어 고정 인덱스 대신 헤더 매칭
-            string[] readHeaders = Define.MOD.Equals(state) ? Define.CmpDetailInsHeaders : header;
-
-            if (util.SetValidSheetHeaders(srd, readHeaders) &&
-                util.FindValidColumnIndex(srd) &&
-                util.CastObject2String(srd))
+            foreach (CompareInstanceRow row in rows)
             {
-                int idxId = FindCmpCol(srd, Define.INSTANCE_ID);
-                int idxName = FindCmpCol(srd, Define.INSTANCE_NAME);
-                int idxX = FindCmpCol(srd, Define.COORDINATE_X, Define.OLD_COORDINATE_X);
-                int idxY = FindCmpCol(srd, Define.COORDINATE_Y, Define.OLD_COORDINATE_Y);
-                int idxZ = FindCmpCol(srd, Define.COORDINATE_Z, Define.OLD_COORDINATE_Z);
-                int idxOutfit = FindCmpCol(srd, Define.OUTFIT);
-                int idxLn = FindCmpCol(srd, Define.LATERAL_NUMBER);
-                int idxTag = FindCmpCol(srd, Define.TAG, Define.EQ_CODE);
-                int idxUt = FindCmpCol(srd, Define.UTILITY);
-                int idxChanged = FindCmpCol(srd, Define.CHANGED, Define.CHANGED_PCT);
-
-                if (idxId < 0)
+                if (Define.MOD.Equals(state))
                 {
-                    log.WriteLog("[CmpSrd2InsList] Instance Id column not found");
-                    return list;
+                    list.Add(new InstanceRawData(row.IdText, row.Name, state,
+                        CmpDouble(row.X),
+                        CmpDouble(row.Y),
+                        CmpDouble(row.Z),
+                        row.Outfit,
+                        row.LateralNumber,
+                        row.Tag,
+                        row.Utility,
+                        "0",
+                        "",
+                        row.Changed));
                 }
-
-                int maxRow = srd.nValidMaxRow > 1 ? srd.nValidMaxRow : srd.str_load_values.GetLength(0);
-                for (int i = 1; i < maxRow; i++)
+                else
                 {
-                    string idText = CmpCell(srd, i, idxId);
-                    if (!long.TryParse(idText, out long id) || id <= 0)
-                        continue;
-
-                    if (Define.MOD.Equals(state))
-                    {
-                        list.Add(new InstanceRawData(idText,
-                            CmpCell(srd, i, idxName), state,
-                            util.ConvertDataRowToDouble(CmpCell(srd, i, idxX)),
-                            util.ConvertDataRowToDouble(CmpCell(srd, i, idxY)),
-                            util.ConvertDataRowToDouble(CmpCell(srd, i, idxZ)),
-                            CmpCell(srd, i, idxOutfit),
-                            CmpCell(srd, i, idxLn),
-                            CmpCell(srd, i, idxTag),
-                            CmpCell(srd, i, idxUt), "0", "",
-                            CmpCell(srd, i, idxChanged)));
-                    }
-                    else
-                    {
-                        list.Add(new InstanceRawData(idText, CmpCell(srd, i, idxName), state));
-                    }
+                    list.Add(new InstanceRawData(row.IdText, row.Name, state));
                 }
             }
 
-           return list;
+            return list;
         }
 
         private void CRSrd2List(SheetReadData srd, string[] header, out List<ConnectorRawData> list) //Define.S5DIRNeedReadHeader
@@ -1004,17 +937,17 @@ namespace MaterialSkinTemplate
                 insCount = addInsCount + delInsCount + modInsCount;
 
             if (delInsCount > 0)
-                iList.AddRange(CmpSrd2InsList(srdList[(int)CMP_RESULT_SHEET_INDEX.DEL_INS], Define.DELnADDInsHeader, Define.DEL));
+                iList.AddRange(CmpSrd2InsList(srdList[(int)CMP_RESULT_SHEET_INDEX.DEL_INS], Define.DEL));
             if (addInsCount > 0)
-                iList.AddRange(CmpSrd2InsList(srdList[(int)CMP_RESULT_SHEET_INDEX.ADD_INS], Define.DELnADDInsHeader, Define.ADD));
+                iList.AddRange(CmpSrd2InsList(srdList[(int)CMP_RESULT_SHEET_INDEX.ADD_INS], Define.ADD));
             if (modInsCount > 0)
-                iList.AddRange(CmpSrd2InsList(srdList[(int)CMP_RESULT_SHEET_INDEX.MOD_INS], Define.ModifyInsHeader, Define.MOD));
+                iList.AddRange(CmpSrd2InsList(srdList[(int)CMP_RESULT_SHEET_INDEX.MOD_INS], Define.MOD));
             if (delConCount > 0)
-                cList.AddRange(CmpSrd2ConList(srdList[(int)CMP_RESULT_SHEET_INDEX.DEL_CON], Define.DELnADDInsHeader, Define.DEL));
+                cList.AddRange(CmpSrd2ConList(srdList[(int)CMP_RESULT_SHEET_INDEX.DEL_CON], Define.DEL));
             if (addConCount > 0)
-                cList.AddRange(CmpSrd2ConList(srdList[(int)CMP_RESULT_SHEET_INDEX.ADD_CON], Define.DELnADDInsHeader, Define.ADD));
+                cList.AddRange(CmpSrd2ConList(srdList[(int)CMP_RESULT_SHEET_INDEX.ADD_CON], Define.ADD));
             if (modConCount > 0)
-                cList.AddRange(CmpSrd2ConList(srdList[(int)CMP_RESULT_SHEET_INDEX.MOD_CON], Define.ModifyConHeader, Define.MOD));
+                cList.AddRange(CmpSrd2ConList(srdList[(int)CMP_RESULT_SHEET_INDEX.MOD_CON], Define.MOD));
 
             CheckFileData fd = new CheckFileData(filename);
             fd.totalCount = Math.Max(insCount + conCount, 1);
